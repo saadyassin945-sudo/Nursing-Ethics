@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Nursing Ethics</title>
+    <style>
+        /* ===== BASE ===== */
+        :root {
+            --bg1: #0a0e1a;
+            --bg2: #141e33;
+            --primary: #00d4ff;
+            --primary-dark: #0099cc;
+            --accent: #facc15;
+            --danger: #f87171;
+            --success: #34d399;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text: #e8edf5;
+            --muted: #94a3b8;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 30px rgba(0, 212, 255, 0.06);
+            --radius: 16px;
+            --header-bg: rgba(255, 255, 255, 0.03);
+            --header-border: rgba(255, 255, 255, 0.04);
+            --footer-border: rgba(255, 255, 255, 0.03);
+            --table-header-bg: rgba(0, 212, 255, 0.08);
+            --card-title-bg: rgba(0, 212, 255, 0.06);
+            --highlight-bg: #facc15;
+            --highlight-text: #0f172a;
+        }
+
+        [data-theme="light"] {
+            --bg1: #f0f4f8;
+            --bg2: #e2e8f0;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(0, 0, 0, 0.1);
+            --text: #0f172a;
+            --muted: #475569;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --glow: 0 0 30px rgba(0, 212, 255, 0.02);
+            --header-bg: rgba(255, 255, 255, 0.7);
+            --header-border: rgba(0, 0, 0, 0.04);
+            --footer-border: rgba(0, 0, 0, 0.04);
+            --table-header-bg: rgba(0, 212, 255, 0.12);
+            --card-title-bg: rgba(0, 212, 255, 0.08);
+            --highlight-bg: #facc15;
+            --highlight-text: #0f172a;
+        }
+
+        .highlight-text {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 0 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2), #0f1a2b);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 16px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            transition: background 0.4s ease;
+        }
+        .app { max-width: 1100px; width: 100%; }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 16px 16px;
+            background: var(--header-bg);
+            border-radius: 20px;
+            border: 1px solid var(--header-border);
+            backdrop-filter: blur(4px);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 25px rgba(0, 212, 255, 0.15);
+            transition: color 0.3s ease;
+        }
+        [data-theme="light"] .header h1 { color: #0f172a; text-shadow: none; }
+        .header h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header .sub {
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+        .header .creator {
+            color: var(--muted);
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+        .header .creator .name { color: var(--text); font-weight: 700; }
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            background: rgba(0, 212, 255, 0.08);
+            transform: scale(1.05);
+        }
+        [data-theme="light"] .theme-toggle {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        /* ===== TABS ===== */
+        .tabs-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 16px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            line-height: 1.3;
+            min-width: 140px;
+        }
+        .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+        .tab-btn.active {
+            border-color: var(--primary);
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--primary);
+        }
+        .tab-btn .en { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text); }
+        .tab-btn.active .en { color: var(--primary); }
+        .tab-btn .en-sub { display: block; font-size: 0.65rem; font-weight: 600; color: var(--primary); margin-top: 3px; }
+        .tab-btn .ar { display: block; font-size: 0.55rem; opacity: 0.75; margin-top: 4px; }
+        .tab-btn .ar-sub { display: block; font-size: 0.5rem; opacity: 0.55; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow), var(--glow);
+            padding: 18px 14px;
+            margin-bottom: 16px;
+            transition: background 0.3s ease, border 0.3s ease;
+            display: none;
+        }
+        .card.active { display: block; }
+        .card h2 {
+            font-size: 1.3rem;
+            color: var(--text);
+            border-right: 4px solid var(--primary);
+            padding-right: 12px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .card h2 .lec-num { display: block; font-size: 1.35rem; color: var(--text); font-weight: 800; }
+        .card h2 .lec-title-en { display: block; font-size: 1rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
+        .card h2 .lec-num-ar { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-top: 6px; }
+        .card h2 .lec-title-ar { display: block; font-size: 0.78rem; color: var(--muted); opacity: 0.85; }
+
+        /* ===== SLIDES ===== */
+        .slide-container {
+            position: relative;
+            min-height: 300px;
+        }
+        .slide {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .slide.active { display: block; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .slide-progress .bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            margin: 0 12px;
+            overflow: hidden;
+        }
+        .slide-progress .bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #818cf8);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        .slide-progress .count {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        .slide-nav .btn-nav {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 80px;
+            text-align: center;
+        }
+        .slide-nav .btn-nav:hover:not(:disabled) {
+            background: rgba(0, 212, 255, 0.08);
+            border-color: var(--primary);
+        }
+        .slide-nav .btn-nav:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+        .slide-nav .btn-nav.primary {
+            background: var(--primary);
+            color: #0a0e1a;
+            border-color: var(--primary);
+        }
+        .slide-nav .btn-nav.primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        [data-theme="light"] .slide-nav .btn-nav {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        /* ===== CARDS GRID ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px 14px 12px;
+            transition: border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .topic-card:hover { border-color: var(--primary); }
+
+        .topic-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--card-title-bg);
+        }
+        .topic-card .card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+            line-height: 1.4;
+            flex: 1;
+        }
+        .topic-card .card-title-ar {
+            color: var(--muted);
+            font-weight: 400;
+            display: none;
+        }
+        .topic-card .card-title-ar.show { display: inline; }
+        .topic-card .card-title-en { display: inline; }
+        .topic-card .card-title-en.hidden { display: none; }
+
+        .topic-card .translate-btn {
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.6rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-right: 8px;
+        }
+        .topic-card .translate-btn:hover {
+            background: rgba(0, 212, 255, 0.18);
+            border-color: var(--primary);
+        }
+        .topic-card .translate-btn.active {
+            background: rgba(0, 212, 255, 0.18);
+            border-color: var(--primary);
+        }
+
+        .topic-card .card-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+        }
+        .topic-card .card-items li {
+            padding: 4px 0 4px 0;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        [data-theme="light"] .topic-card .card-items li {
+            border-bottom-color: rgba(0, 0, 0, 0.04);
+        }
+        .topic-card .card-items li:last-child { border-bottom: none; }
+
+        /* ===== TTS ===== */
+        .topic-card .item-en {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            display: block;
+            text-align: left;
+            direction: ltr;
+            cursor: pointer;
+            transition: color 0.2s ease, background 0.2s ease;
+            border-radius: 4px;
+            padding: 1px 3px;
+            margin-left: -3px;
+        }
+        .topic-card .item-en:hover {
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.06);
+        }
+        .topic-card .item-en.speaking {
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.12);
+        }
+
+        .topic-card .item-ar {
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            text-align: right;
+            direction: rtl;
+            display: none;
+            margin-top: 2px;
+            padding-right: 8px;
+            border-right: 2px solid rgba(0, 212, 255, 0.2);
+        }
+        .topic-card .item-ar.show { display: block; }
+
+        .topic-card .card-items.numbered {
+            counter-reset: item-counter;
+        }
+        .topic-card .card-items.numbered li {
+            padding-right: 28px;
+            position: relative;
+            counter-increment: item-counter;
+        }
+        .topic-card .card-items.numbered li::before {
+            content: counter(item-counter) "-";
+            position: absolute;
+            right: 2px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* ===== TABLES ===== */
+        .info-table-wrap {
+            overflow-x: auto;
+            margin: 12px 0;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            grid-column: 1 / -1;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 500px;
+        }
+        .info-table th {
+            background: var(--table-header-bg);
+            color: var(--primary);
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            font-weight: 700;
+        }
+        .info-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--card-border);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        .info-table tr:last-child td { border-bottom: none; }
+        .info-table .ar-text {
+            border-right: none;
+            padding-right: 0;
+            margin-top: 2px;
+            font-size: 0.78rem;
+            display: block;
+            color: var(--muted);
+        }
+        .info-table .en-text {
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.2s ease, background 0.2s ease;
+            border-radius: 4px;
+            padding: 1px 3px;
+            margin-left: -3px;
+            display: inline-block;
+            text-align: left;
+            direction: ltr;
+        }
+        .info-table .en-text:hover {
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.06);
+        }
+        .info-table .en-text.speaking {
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.12);
+        }
+
+        @media (max-width: 600px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .info-table { font-size: 0.72rem; min-width: 350px; }
+            .topic-card .card-title { font-size: 0.85rem; }
+        }
+
+        .footer-credit {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.12);
+            font-size: 0.7rem;
+            margin-top: 24px;
+            padding: 10px 0;
+            border-top: 1px solid var(--footer-border);
+        }
+        [data-theme="light"] .footer-credit { color: rgba(0, 0, 0, 0.2); }
+        .footer-credit .name { color: var(--primary); font-weight: 600; }
+
+        @media (max-width: 768px) {
+            body { padding: 8px 4px; }
+            .header h1 { font-size: 1.4rem; }
+            .tab-btn { padding: 8px 10px; font-size: 0.6rem; min-width: 110px; }
+            .card { padding: 14px 10px; }
+            .card h2 { font-size: 1.1rem; }
+        }
+
+        .topic-card.full-width { grid-column: 1 / -1; }
+
+        /* ===== PDF DOWNLOAD BUTTON ===== */
+        .pdf-btn {
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--danger);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .pdf-btn:hover {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: var(--danger);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <h1><span class="highlight">Nursing Ethics</span></h1>
+                    <div class="sub">أخلاقيات التمريض</div>
+                    <div class="creator">Created by <span class="name">MR. YASSIN THARWAT</span></div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع">☀</button>
+            </div>
+        </div>
+
+        <div class="tabs-wrap" id="tabsContainer"></div>
+        <div id="sectionsContainer"></div>
+        <div class="footer-credit">
+            Created by <span class="name">MR. YASSIN THARWAT</span>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  THEME
+        // ================================================================
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('themeToggle').textContent = theme === 'light' ? '☾' : '☀';
+            localStorage.setItem('theme', theme);
+            currentTheme = theme;
+        }
+        function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+
+        // ================================================================
+        //  SLIDE SYSTEM
+        // ================================================================
+        let slideState = {};
+
+        function initSlideState(partId, totalSlides) {
+            slideState[partId] = { current: 0, total: totalSlides };
+        }
+
+        function renderSlide(partId, containerId) {
+            const state = slideState[partId];
+            if (!state) return;
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const slides = container.querySelectorAll('.slide');
+            slides.forEach((s, i) => s.classList.toggle('active', i === state.current));
+            const progressBar = container.querySelector('.slide-progress .fill');
+            const countSpan = container.querySelector('.slide-progress .count');
+            if (progressBar) progressBar.style.width = ((state.current + 1) / state.total * 100) + '%';
+            if (countSpan) countSpan.textContent = `${state.current + 1} / ${state.total}`;
+            const prevBtn = container.querySelector('.btn-nav.prev');
+            const nextBtn = container.querySelector('.btn-nav.next');
+            if (prevBtn) prevBtn.disabled = state.current === 0;
+            if (nextBtn) nextBtn.disabled = state.current === state.total - 1;
+        }
+
+        function goToSlide(partId, containerId, index) {
+            const state = slideState[partId];
+            if (!state) return;
+            if (index < 0) index = 0;
+            if (index >= state.total) index = state.total - 1;
+            state.current = index;
+            renderSlide(partId, containerId);
+        }
+
+        // ================================================================
+        //  HELPERS
+        // ================================================================
+        function stripHTML(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function createSlideHTML(title, cardsHTML) {
+            return `
+                <div class="slide">
+                    <h3 style="font-size:1.1rem; color:var(--primary); margin-bottom:12px; border-right:3px solid var(--primary); padding-right:10px;">${title}</h3>
+                    <div class="cards-grid">${cardsHTML}</div>
+                </div>
+            `;
+        }
+
+        function card(title, items, arTitle = '') {
+            const cardId = 'c' + Math.random().toString(36).substr(2, 8);
+            const itemsHTML = items.map((item) => {
+                const en = item.en || item;
+                const ar = item.ar || '';
+                return `<li><span class="item-en" data-text="${stripHTML(en).replace(/"/g, '&quot;')}">${en}</span><span class="item-ar">${ar}</span></li>`;
+            }).join('');
+            const listClass = items.some(i => i.en && i.en.match(/^\d/)) ? 'card-items numbered' : 'card-items simple';
+            return `
+                <div class="topic-card" data-card="${cardId}">
+                    <div class="card-header">
+                        <span class="card-title">
+                            <span class="card-title-en">${title}</span>
+                            <span class="card-title-ar" id="${cardId}-title-ar">${arTitle}</span>
+                        </span>
+                        <button class="translate-btn" data-card="${cardId}" onclick="toggleCardTranslation('${cardId}')">ترجمة</button>
+                    </div>
+                    <ul class="${listClass}">${itemsHTML}</ul>
+                </div>
+            `;
+        }
+
+        function tableCard(title, tableHTML, arTitle = '') {
+            return `
+                <div class="topic-card full-width">
+                    <div class="card-header">
+                        <span class="card-title">
+                            <span class="card-title-en">${title}</span>
+                            <span class="card-title-ar" style="display:block;">${arTitle}</span>
+                        </span>
+                    </div>
+                    <div class="info-table-wrap">${tableHTML}</div>
+                </div>
+            `;
+        }
+
+        function cell(en, ar) {
+            return `<span class="en-text" data-text="${stripHTML(en).replace(/"/g, '&quot;')}">${en}</span><span class="ar-text">${ar}</span>`;
+        }
+
+        function toggleCardTranslation(cardId) {
+            const card = document.querySelector(`.topic-card[data-card="${cardId}"]`);
+            if (!card) return;
+            const arItems = card.querySelectorAll('.item-ar');
+            const titleAr = document.getElementById(`${cardId}-title-ar`);
+            const titleEn = card.querySelector('.card-title-en');
+            const btn = card.querySelector('.translate-btn');
+            const isVisible = arItems.length > 0 && arItems[0].classList.contains('show');
+            arItems.forEach(el => el.classList.toggle('show'));
+            if (titleAr) {
+                titleAr.classList.toggle('show');
+                if (titleEn) titleEn.classList.toggle('hidden');
+            }
+            if (btn) {
+                btn.textContent = isVisible ? 'ترجمة' : 'إخفاء';
+                btn.classList.toggle('active');
+            }
+        }
+
+        // ================================================================
+        //  TEXT-TO-SPEECH (TTS)
+        // ================================================================
+        function initTTS() {
+            if (!window.speechSynthesis) return;
+            if (window.speechSynthesis.getVoices().length === 0) {
+                window.speechSynthesis.onvoiceschanged = function() {};
+            }
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('.item-en, .en-text');
+                if (!target) return;
+                if (e.target.closest('.translate-btn')) return;
+                const text = (target.getAttribute('data-text') || target.textContent || '').trim();
+                if (!text) return;
+                speakText(text, target);
+            });
+        }
+
+        function speakText(text, element) {
+            const synth = window.speechSynthesis;
+            if (!synth) return;
+            synth.cancel();
+            document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            const voices = synth.getVoices();
+            const englishVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google'))
+                || voices.find(v => v.lang.startsWith('en-US'))
+                || voices.find(v => v.lang.startsWith('en'));
+            if (englishVoice) utterance.voice = englishVoice;
+
+            utterance.onstart = () => { if (element) element.classList.add('speaking'); };
+            utterance.onend = () => { if (element) element.classList.remove('speaking'); };
+            utterance.onerror = () => { if (element) element.classList.remove('speaking'); };
+            synth.speak(utterance);
+        }
+
+        // ================================================================
+        //  PDF DOWNLOAD
+        // ================================================================
+        function downloadPDF(sectionId) {
+            const sec = slidesData[sectionId];
+            if (!sec) return;
+
+            let allSlidesHTML = '';
+            sec.slides.forEach((slide) => {
+                let cardsHTML = '';
+                if (slide.cards) {
+                    slide.cards.forEach(c => { cardsHTML += c; });
+                }
+                allSlidesHTML += `
+                    <div class="pdf-slide">
+                        <div class="pdf-slide-header">
+                            <h2>${slide.title}</h2>
+                        </div>
+                        <div class="pdf-cards">${cardsHTML}</div>
+                    </div>
+                `;
+            });
+
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                alert('يرجى السماح بالنوافذ المنبثقة لتحميل PDF');
+                return;
+            }
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${sec.titleEn} — ${sec.titleNameEn}</title>
+                    <style>
+                        @page { margin: 12mm 10mm; size: A4; }
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        html, body {
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+                        body {
+                            font-family: 'Segoe UI', Tahoma, sans-serif;
+                            font-size: 13px;
+                            color: #111;
+                            line-height: 1.55;
+                            orphans: 2;
+                            widows: 2;
+                        }
+                        .pdf-subject-header {
+                            text-align: center;
+                            border-bottom: 3px solid #0099cc;
+                            padding-bottom: 10px;
+                            margin-bottom: 14px;
+                        }
+                        .pdf-subject-header h1 {
+                            font-size: 26px;
+                            color: #0099cc;
+                            font-weight: 800;
+                            letter-spacing: 2px;
+                        }
+                        .pdf-lec-num {
+                            font-size: 16px;
+                            color: #0077aa;
+                            font-weight: 700;
+                            margin-top: 8px;
+                        }
+                        .pdf-lec-title {
+                            font-size: 14px;
+                            color: #0f172a;
+                            font-weight: 600;
+                            margin-top: 2px;
+                        }
+                        .pdf-lec-num-ar {
+                            font-size: 12px;
+                            color: #555;
+                            margin-top: 6px;
+                        }
+                        .pdf-lec-title-ar {
+                            font-size: 11px;
+                            color: #777;
+                        }
+                        .pdf-subject-header .creator {
+                            font-size: 11px;
+                            color: #888;
+                            margin-top: 6px;
+                        }
+                        .pdf-slide {
+                            margin-bottom: 14px;
+                            padding: 0;
+                            page-break-inside: auto;
+                            break-inside: auto;
+                        }
+                        .pdf-slide-header {
+                            margin-bottom: 8px;
+                            padding-bottom: 5px;
+                            border-bottom: 2.5px solid #0099cc;
+                            page-break-after: avoid;
+                            break-after: avoid;
+                        }
+                        .pdf-slide-header h2 {
+                            font-size: 16px;
+                            color: #0077aa;
+                            font-weight: 700;
+                            line-height: 1.35;
+                        }
+                        .pdf-cards { display: block; }
+                        .pdf-cards .topic-card {
+                            display: block;
+                            border: 1.5px solid #e0e0e0;
+                            border-radius: 6px;
+                            padding: 8px 10px;
+                            background: #ffffff;
+                            margin-bottom: 8px;
+                            page-break-inside: auto;
+                            break-inside: auto;
+                        }
+                        .pdf-cards .card-header {
+                            border-bottom: 2px solid #0099cc;
+                            padding-bottom: 4px;
+                            margin-bottom: 6px;
+                            page-break-after: avoid;
+                            break-after: avoid;
+                        }
+                        .pdf-cards .card-title {
+                            font-size: 13.5px;
+                            font-weight: 700;
+                            color: #0077aa;
+                            line-height: 1.35;
+                        }
+                        .pdf-cards .card-title-ar {
+                            font-size: 12px;
+                            color: #555;
+                            font-weight: 400;
+                            display: block;
+                            margin-top: 2px;
+                        }
+                        .pdf-cards .card-title-en { display: block; }
+                        .pdf-cards .translate-btn { display: none; }
+                        .pdf-cards ul { list-style: none; padding: 0; margin: 0; }
+                        .pdf-cards li {
+                            padding: 4px 0;
+                            border-bottom: 1px dotted #e5e5e5;
+                            font-size: 12.5px;
+                            line-height: 1.5;
+                            page-break-inside: avoid;
+                            break-inside: avoid;
+                        }
+                        .pdf-cards li:last-child { border-bottom: none; }
+                        .pdf-cards .item-en {
+                            font-weight: 600;
+                            display: block;
+                            text-align: left;
+                            direction: ltr;
+                            font-size: 12.5px;
+                            color: #111;
+                        }
+                        .pdf-cards .item-ar {
+                            display: block;
+                            color: #555;
+                            font-size: 12px;
+                            text-align: right;
+                            direction: rtl;
+                            padding-right: 6px;
+                            border-right: 3px solid #cce;
+                            margin-top: 3px;
+                            line-height: 1.5;
+                        }
+                        .pdf-cards .highlight-text {
+                            background: #facc15;
+                            color: #0f172a;
+                            padding: 0 3px;
+                            border-radius: 3px;
+                        }
+                        .pdf-cards .numbered { counter-reset: item-counter; }
+                        .pdf-cards .numbered li {
+                            padding-right: 22px;
+                            position: relative;
+                            counter-increment: item-counter;
+                        }
+                        .pdf-cards .numbered li::before {
+                            content: counter(item-counter) "-";
+                            position: absolute;
+                            right: 0;
+                            color: #0099cc;
+                            font-weight: 700;
+                            font-size: 12.5px;
+                        }
+                        .info-table-wrap {
+                            margin: 8px 0;
+                            border: 1px solid #ccc;
+                            border-radius: 6px;
+                            overflow: visible;
+                            page-break-inside: auto;
+                            break-inside: auto;
+                        }
+                        .info-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 12px;
+                            page-break-inside: auto;
+                        }
+                        .info-table thead { display: table-header-group; }
+                        .info-table tr {
+                            page-break-inside: avoid;
+                            break-inside: avoid;
+                        }
+                        .info-table th {
+                            background: #e6f4fa;
+                            color: #0077aa;
+                            padding: 5px 4px;
+                            text-align: center;
+                            border-bottom: 2px solid #0099cc;
+                            font-weight: 700;
+                        }
+                        .info-table td {
+                            padding: 5px 4px;
+                            border-bottom: 1px solid #e0e0e0;
+                            vertical-align: top;
+                            line-height: 1.45;
+                        }
+                        .info-table tr:last-child td { border-bottom: none; }
+                        .info-table .ar-text {
+                            display: block;
+                            margin-top: 2px;
+                            font-size: 11.5px;
+                            color: #666;
+                        }
+                        .info-table .en-text {
+                            font-size: 12px;
+                            display: inline-block;
+                            text-align: left;
+                            direction: ltr;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="pdf-subject-header">
+                        <h1>NURSING ETHICS</h1>
+                        <div class="pdf-lec-num">${sec.titleEn}</div>
+                        <div class="pdf-lec-title">${sec.titleNameEn}</div>
+                        <div class="pdf-lec-num-ar">${sec.titleAr}</div>
+                        <div class="pdf-lec-title-ar">${sec.titleNameAr}</div>
+                        <div class="creator">Created by MR. YASSIN THARWAT</div>
+                    </div>
+                    ${allSlidesHTML}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.focus();
+                printWindow.print();
+            }, 600);
+        }
+
+        // ================================================================
+        //  DATA: LECTURE 1 — NURSING ETHICS
+        // ================================================================
+        const ethicsData = {
+            titleEn: 'Lecture 1',
+            titleAr: 'المحاضرة الأولى',
+            titleNameEn: 'Nursing Ethics',
+            titleNameAr: 'أخلاقيات التمريض',
+            slides: [
+                {
+                    title: 'Definition of Terms · تعريف المصطلحات',
+                    cards: [
+                        card('Ethics · الأخلاق', [
+                            { en: 'Reflects the principles or standards that govern proper conduct related to <span class="highlight-text">professional behavior</span>.', ar: 'تعكس المبادئ أو المعايير التي تحكم السلوك الصحيح المتعلق بـ <span class="highlight-text">السلوك المهني</span>.' }
+                        ], 'الأخلاق:'),
+                        card('Values · القيم', [
+                            { en: 'Abstract standards that give a person a sense of <span class="highlight-text">what is right and wrong</span> and establish a code of conduct for living.', ar: 'معايير مجردة تعطي الشخص إحساساً <span class="highlight-text">بما هو صواب وما هو خطأ</span> وتؤسس مدونة سلوك للحياة.' }
+                        ], 'القيم:'),
+                        card('Law · القانون', [
+                            { en: 'Refers to the <span class="highlight-text">codification of values</span> that a community holds in common.', ar: 'يشير إلى <span class="highlight-text">تقنين القيم</span> التي يشترك فيها المجتمع.' }
+                        ], 'القانون:'),
+                        card('Ethics in Nursing · أخلاقيات التمريض', [
+                            { en: 'Nursing ethics state the <span class="highlight-text">duties and obligations</span> of nurses to their clients, other health professionals, the profession, and the community.', ar: 'تحدد أخلاقيات التمريض <span class="highlight-text">الواجبات والالتزامات</span> الملقاة على عاتق الممرضين تجاه مرضاهم، وغيرهم من المهنيين الصحيين، والمهنة، والمجتمع.' }
+                        ], 'أخلاقيات التمريض:'),
+                        card('Professional Nursing · التمريض المهني', [
+                            { en: 'A group of people with <span class="highlight-text">specialized education</span>, knowledge and skills that serve specific social needs.', ar: 'مجموعة من الأشخاص ذوي <span class="highlight-text">تعليم متخصص</span> ومعرفة ومهارات تخدم احتياجات اجتماعية محددة.' }
+                        ], 'التمريض المهني:')
+                    ]
+                },
+                {
+                    title: 'Differentiation Between Law and Ethics · الفرق بين القانون والأخلاق',
+                    cards: [
+                        tableCard(
+                            'Law vs. Ethics · القانون مقابل الأخلاق',
+                            `
+                            <table class="info-table">
+                                <thead><tr>
+                                    <th>${cell('Concepts', 'المفاهيم')}</th>
+                                    <th>${cell('Laws', 'القوانين')}</th>
+                                    <th>${cell('Ethics', 'الأخلاق')}</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${cell('Source', 'المصدر')}</td>
+                                        <td>${cell('External to one self, rule and regulations of society', 'خارجية عن الذات، قواعد وأنظمة المجتمع')}</td>
+                                        <td>${cell('Internal to oneself, values, beliefs, and individual interpretations', 'داخلية للشخص، القيم، المعتقدات، والتفسيرات الفردية')}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>${cell('Enforcement', 'الإنفاذ')}</td>
+                                        <td>${cell('Courts, statutes and board of nursing', 'المحاكم، القوانين، ومجلس التمريض')}</td>
+                                        <td>${cell('Ethics committees and professional organization', 'لجان الأخلاقيات والمنظمات المهنية')}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            `,
+                            'الفرق بين القانون والأخلاق'
+                        )
+                    ]
+                },
+                {
+                    title: 'Ethical Principles: Respect for Persons & Autonomy · مبادئ الاحترام والاستقلالية',
+                    cards: [
+                        card('(1) Respect for Persons · احترام الأشخاص', [
+                            { en: 'Directs individuals to treat themselves and others with a <span class="highlight-text">respect inherent to man\'s humanness</span>.', ar: 'يوجه الأفراد لمعاملة أنفسهم والآخرين بـ <span class="highlight-text">احترام متأصل في إنسانية الإنسان</span>.' },
+                            { en: 'Requires recognition that all mankind shares a <span class="highlight-text">common human destiny</span>.', ar: 'يتطلب الاعتراف بأن البشرية جمعاء تشترك في <span class="highlight-text">مصير إنساني مشترك</span>.' },
+                            { en: 'A nurse\'s respect for persons generally means <span class="highlight-text">respect for autonomy</span>.', ar: 'احترام الممرض للأشخاص يعني عموماً <span class="highlight-text">احترام الاستقلالية</span>.' }
+                        ], 'احترام الأشخاص:'),
+                        card('(2) Autonomy · الاستقلالية', [
+                            { en: 'Involves the right of <span class="highlight-text">self-determination or choice, independence, and freedom</span>.', ar: 'تتضمن حق <span class="highlight-text">تقرير المصير أو الاختيار، الاستقلال، والحرية</span>.' },
+                            { en: 'Respect for autonomy <span class="highlight-text">does not apply when clients are unconscious</span>. Clients must be able to participate in decision making.', ar: 'احترام الاستقلالية <span class="highlight-text">لا ينطبق عندما يكون العملاء فاقدين للوعي</span>. يجب أن يكون العملاء قادرين على المشاركة في اتخاذ القرار.' },
+                            { en: 'If clients cannot speak for themselves during emergencies, there is <span class="highlight-text">presumed consent</span> based on the following:', ar: 'إذا لم يتمكن العملاء من التحدث عن أنفسهم أثناء حالات الطوارئ، فهناك <span class="highlight-text">موافقة مفترضة</span> بناءً على ما يلي:' },
+                            { en: '<span class="highlight-text">First:</span> It is reasonable to assume that injured or ill clients would want treatment.', ar: '<span class="highlight-text">أولاً:</span> من المعقول افتراض أن العملاء المصابين أو المرضى يرغبون في العلاج.' },
+                            { en: '<span class="highlight-text">Second:</span> Health care providers have a social contract based on social trust that requires that clients be treated and not abandoned if they cannot speak for themselves.', ar: '<span class="highlight-text">ثانياً:</span> مقدمي الرعاية الصحية لديهم عقد اجتماعي قائم على الثقة الاجتماعية يتطلب أن يتم علاج العملاء وعدم التخلي عنهم إذا لم يتمكنوا من التحدث عن أنفسهم.' }
+                        ], 'الاستقلالية:'),
+                        card('Nursing obligations related to respect for autonomy · التزامات التمريض تجاه الاستقلالية', [
+                            { en: '1. <span class="highlight-text">Assist and promote</span> client decision making.', ar: '1. <span class="highlight-text">مساعدة وتعزيز</span> عملية اتخاذ القرار من قبل العميل.' },
+                            { en: '2. Support client\'s rights to <span class="highlight-text">informed consent</span>.', ar: '2. دعم حقوق العميل في <span class="highlight-text">الموافقة المستنيرة</span>.' },
+                            { en: '3. Follow the <span class="highlight-text">advance directives</span> that the clients provide.', ar: '3. اتباع <span class="highlight-text">التوجيهات المسبقة</span> التي يقدمها العملاء.' },
+                            { en: '4. Support <span class="highlight-text">competent client\'s decisions</span>.', ar: '4. دعم <span class="highlight-text">قرارات العميل الكفء</span>.' }
+                        ], 'التزامات التمريض تجاه الاستقلالية:')
+                    ]
+                },
+                {
+                    title: 'Ethical Principles: Non-maleficence, Beneficence & Justice · مبادئ عدم الإضرار والإحسان والعدالة',
+                    cards: [
+                        card('(3) Non maleficence and beneficence · عدم الإضرار والإحسان', [
+                            { en: 'The principles of beneficence and non-maleficence are viewed as a <span class="highlight-text">continuum</span> ranging from not inflicting harm (non-maleficence) to benefiting others (beneficence). The continuum has the following dimensions:', ar: 'يُنظر إلى مبادئ الإحسان وعدم الإضرار على أنها <span class="highlight-text">سلسلة متصلة</span> تتراوح من عدم إلحاق الضرر (عدم الإضرار) إلى إفادة الآخرين (الإحسان). وللسلسلة المتصلة الأبعاد التالية:' },
+                            { en: '1- Non infliction of harm (non-maleficence).', ar: '1- عدم إلحاق الضرر (عدم الإضرار).' },
+                            { en: '2- Removing harmful condition (beneficence).', ar: '2- إزالة الحالة الضارة (الإحسان).' },
+                            { en: '3- Preventing harm (beneficence).', ar: '3- منع الضرر (الإحسان).' },
+                            { en: '4- Doing good or benefiting others (beneficence).', ar: '4- فعل الخير أو إفادة الآخرين (الإحسان).' },
+                            { en: 'Generally, <span class="highlight-text">non-maleficence takes precedence over beneficence</span>. In clinical situation, however, it is often difficult to draw the line between not inflicting harm and preventing or removing harmful situations.', ar: 'بشكل عام، <span class="highlight-text">لعدم الإضرار الأسبقية على الإحسان</span>. لكن في الوضع السريري، غالباً ما يكون من الصعب رسم الخط الفاصل بين عدم إلحاق الضرر ومنع أو إزالة المواقف الضارة.' },
+                            { en: 'The nurse in a well-baby clinic who immunizes children for diphtheria, whooping cough, and tetanus, inflicts some degree of <span class="highlight-text">harm or pain</span>, however the benefit of being protected against whooping cough is more important.', ar: 'الممرضة في عيادة الأطفال الأصحاء التي تطعّم الأطفال ضد الدفتيريا والسعال الديكي والتيتانوس، تُلحق درجة من <span class="highlight-text">الأذى أو الألم</span>، لكن فائدة الحماية من السعال الديكي أكثر أهمية.' },
+                            { en: 'The beneficence principle requires the <span class="highlight-text">balancing of harm and benefits</span> in clinical setting; clients, nurses, physicians must consider the risks and benefits when making decisions related to treatment and research.', ar: 'يتطلب مبدأ الإحسان <span class="highlight-text">موازنة الضرر والفوائد</span> في البيئة السريرية؛ يجب على العملاء والممرضين والأطباء مراعاة المخاطر والفوائد عند اتخاذ القرارات المتعلقة بالعلاج والبحث.' }
+                        ], 'عدم الإضرار والإحسان:'),
+                        card('(4) Justice · العدالة', [
+                            { en: 'Refers to <span class="highlight-text">fairness or equity</span>.', ar: 'تشير إلى <span class="highlight-text">الإنصاف أو العدالة</span>.' }
+                        ], 'العدالة:'),
+                        card('Problems complicating distributive justice · مشاكل تعقيد العدالة التوزيعية', [
+                            { en: 'Each person to receive an <span class="highlight-text">equal share</span>. Not everyone is equal in every way. Sometimes there are situations in which it seems that one person should receive a greater or lesser share than another.', ar: 'كل شخص يتلقى <span class="highlight-text">حصة متساوية</span>. ليس الجميع متساوين في كل شيء. أحياناً تكون هناك مواقف يبدو فيها أن شخصاً ما يجب أن يحصل على حصة أكبر أو أقل من الآخر.' },
+                            { en: '<span class="highlight-text">Resources are limited</span>. There is not always enough for all.', ar: '<span class="highlight-text">الموارد محدودة</span>. ليس هناك دائماً ما يكفي للجميع.' },
+                            { en: 'The distribution of care is determined by the <span class="highlight-text">individual needs</span> of client and by nurses who establish priorities for client needs.', ar: 'يتم تحديد توزيع الرعاية من خلال <span class="highlight-text">الاحتياجات الفردية</span> للعميل ومن قبل الممرضين الذين يحددون أولويات احتياجات العميل.' },
+                            { en: 'Certain clients require <span class="highlight-text">skilled nursing care more than others</span>. To live and avoid permanent disability, these clients are usually more seriously ill and require immediate intervention.', ar: 'بعض العملاء يحتاجون إلى <span class="highlight-text">رعاية تمريضية متخصصة أكثر من غيرهم</span>. للعيش وتجنب الإعاقة الدائمة، عادة ما يكون هؤلاء العملاء أكثر مرضاً ويحتاجون إلى تدخل فوري.' }
+                        ], 'مشاكل العدالة التوزيعية:')
+                    ]
+                },
+                {
+                    title: 'Ethical Principles: Fidelity, Veracity & Confidentiality · الوفاء والصدق والسرية',
+                    cards: [
+                        card('(5) Fidelity · الوفاء', [
+                            { en: 'Refers to the agreement to <span class="highlight-text">keep promises</span> made to clients, families, and other professionals.', ar: 'يشير إلى الاتفاق على <span class="highlight-text">الوفاء بالوعود</span> المقطوعة للعملاء والعائلات والمهنيين الآخرين.' }
+                        ], 'الوفاء:'),
+                        card('(6) Veracity · الصدق', [
+                            { en: 'Refers to <span class="highlight-text">telling the truth</span> or not intentionally deceiving or misleading patients.', ar: 'يشير إلى <span class="highlight-text">قول الحقيقة</span> أو عدم خداع المرضى أو تضليلهم عمداً.' }
+                        ], 'الصدق:'),
+                        card('(7) Confidentiality · السرية', [
+                            { en: 'A basic ethical principle that ensures a client\'s <span class="highlight-text">privacy</span>.', ar: 'مبدأ أخلاقي أساسي يضمن <span class="highlight-text">خصوصية</span> العميل.' }
+                        ], 'السرية:')
+                    ]
+                },
+                {
+                    title: 'Other Ethical Issues: Responsibility & Accountability · المسؤولية والمحاسبة',
+                    cards: [
+                        card('(1) Responsibility · المسؤولية', [
+                            { en: 'Refers to the <span class="highlight-text">execution of duties</span> associated with the nurse\'s particular role.', ar: 'تشير إلى <span class="highlight-text">تنفيذ الواجبات</span> المرتبطة بدور الممرض المحدد.' }
+                        ], 'المسؤولية:'),
+                        card('(2) Accountability · المحاسبة', [
+                            { en: 'Means being <span class="highlight-text">answerable for one\'s own actions</span>.', ar: 'تعني أن يكون الشخص <span class="highlight-text">مسؤولاً عن أفعاله</span>.' },
+                            { en: 'A nurse is <span class="highlight-text">accountable to self</span>.', ar: 'الممرض <span class="highlight-text">مسؤول أمام نفسه</span>.' }
+                        ], 'المحاسبة:'),
+                        card('Professional accountability serves the following purposes · أغراض المحاسبة المهنية', [
+                            { en: '1. To <span class="highlight-text">evaluate new professional practices</span> and reassess existing ones.', ar: '1. <span class="highlight-text">تقييم الممارسات المهنية الجديدة</span> وإعادة تقييم الممارسات الحالية.' },
+                            { en: '2. To <span class="highlight-text">maintain standard of health care</span>.', ar: '2. <span class="highlight-text">الحفاظ على معايير الرعاية الصحية</span>.' },
+                            { en: '3. To facilitate <span class="highlight-text">personal reflection, ethical thought and personal growth</span> on the part of health care professionals.', ar: '3. تسهيل <span class="highlight-text">التأمل الشخصي والتفكير الأخلاقي والنمو الشخصي</span> لدى المهنيين الصحيين.' },
+                            { en: '4. To provide a <span class="highlight-text">basis for ethical decision making</span>.', ar: '4. توفير <span class="highlight-text">أساس لاتخاذ القرارات الأخلاقية</span>.' },
+                            { en: 'To be accountable, the nurse practices within the <span class="highlight-text">code of the profession</span>.', ar: 'لكي يكون الممرض مسؤولاً، يمارس ضمن <span class="highlight-text">مدونة المهنة</span>.' },
+                            { en: 'Accountability requires an <span class="highlight-text">evaluation of the nurse\'s performance</span> in providing nursing care.', ar: 'تتطلب المحاسبة <span class="highlight-text">تقييم أداء الممرض</span> في تقديم الرعاية التمريضية.' }
+                        ], 'أغراض المحاسبة المهنية:')
+                    ]
+                },
+                {
+                    title: 'Competence and Judgment · الكفاءة والحكم',
+                    cards: [
+                        card('(3) Competence · الكفاءة', [
+                            { en: 'A state of having the <span class="highlight-text">knowledge, judgment, skills, energy, experience and motivation</span> required to respond adequately to the demands of one\'s professional responsibilities.', ar: 'حالة امتلاك <span class="highlight-text">المعرفة، الحكم، المهارات، الطاقة، الخبرة والدافع</span> المطلوبة للاستجابة بشكل مناسب لمتطلبات المسؤوليات المهنية.' }
+                        ], 'الكفاءة:'),
+                        card('(4) Judgment · الحكم', [
+                            { en: 'Refers to the ability to <span class="highlight-text">form an opinion or draw sound conclusions</span>.', ar: 'تشير إلى القدرة على <span class="highlight-text">تكوين رأي أو استخلاص استنتاجات سليمة</span>.' }
+                        ], 'الحكم:')
+                    ]
+                }
+            ]
+        };
+
+       // ================================================================
+        //  DATA: LECTURE 2 — CODE OF ETHICS
+        // ================================================================
+        const ethicsData2 = {
+            titleEn: 'Lecture 2',
+            titleAr: 'المحاضرة الثانية',
+            titleNameEn: 'Code of Ethics',
+            titleNameAr: 'مدونة الأخلاقيات',
+            slides: [
+                {
+                    title: 'Outline & Introduction · المخطط العام والمقدمة',
+                    cards: [
+                        card('Outline · المخطط العام', [
+                            { en: '1. <span class="highlight-text">Introduction</span>.', ar: '1. <span class="highlight-text">المقدمة</span>.' },
+                            { en: '2. <span class="highlight-text">Purposes of Code of Ethics for Nurses</span>.', ar: '2. <span class="highlight-text">أغراض مدونة الأخلاقيات للممرضين</span>.' },
+                            { en: '3. <span class="highlight-text">American Nurses Association code of Ethics for Nurses with interpretive Statements</span>.', ar: '3. <span class="highlight-text">مدونة أخلاقيات الجمعية الأمريكية للتمريض للممرضين مع البيانات التفسيرية</span>.' }
+                        ], 'المخطط العام:'),
+                        card('Introduction · مقدمة', [
+                            { en: 'Ethics is an integral part of the <span class="highlight-text">foundation of nursing</span>. Nursing has a distinguished history of concern for the welfare of the sick, injured, and vulnerable and for social justice. This concern is embodied in the provision of nursing care to individuals and the community.', ar: 'الأخلاقيات جزء لا يتجزأ من <span class="highlight-text">أساس التمريض</span>. يتمتع التمريض بتاريخ حافل بالاهتمام برفاهية المرضى والمصابين والضعفاء وبالعدالة الاجتماعية. ويتجسد هذا الاهتمام في تقديم الرعاية التمريضية للأفراد والمجتمع.' }
+                        ], 'مقدمة:')
+                    ]
+                },
+                {
+                    title: 'Definition & Purposes of Code of Ethics · التعريف والأغراض',
+                    cards: [
+                        card('Definition of code of ethics · تعريف مدونة الأخلاقيات', [
+                            { en: 'Code of ethics makes explicit the <span class="highlight-text">primary goals, values, and obligations</span> of the profession.', ar: 'توضح مدونة الأخلاقيات <span class="highlight-text">الأهداف والقيم والالتزامات الأساسية</span> للمهنة.' }
+                        ], 'تعريف مدونة الأخلاقيات:'),
+                        card('Purposes of Code of Ethics for Nurses · أغراض مدونة الأخلاقيات للممرضين', [
+                            { en: 'It is a succinct statement of the <span class="highlight-text">ethical obligations and duties</span> of every individual who enters the nursing profession.', ar: 'إنها بيان موجز <span class="highlight-text">بالالتزامات والواجبات الأخلاقية</span> لكل فرد يدخل مهنة التمريض.' },
+                            { en: 'It is the profession\'s <span class="highlight-text">nonnegotiable ethical standard</span>.', ar: 'إنها <span class="highlight-text">المعيار الأخلاقي غير القابل للتفاوض</span> للمهنة.' },
+                            { en: 'It is an expression of nursing\'s own understanding of its <span class="highlight-text">commitment to society</span>.', ar: 'إنها تعبير عن فهم التمريض الخاص لـ <span class="highlight-text">التزامه تجاه المجتمع</span>.' }
+                        ], 'أغراض مدونة الأخلاقيات للممرضين:')
+                    ]
+                },
+                {
+                    title: 'ANA Code of Ethics & Overview of the Nine Provisions · الجمعية الأمريكية للتمريض ونظرة عامة',
+                    cards: [
+                        card('American Nurses Association (ANA) · الجمعية الأمريكية للتمريض', [
+                            { en: 'American Nurses Association (ANA) code of Ethics for nurses with interpretive statements contents.', ar: 'محتويات مدونة أخلاقيات الجمعية الأمريكية للتمريض (ANA) للممرضين مع البيانات التفسيرية.' },
+                            { en: 'Based on the <span class="highlight-text">ANA Code of Ethics for Nurses (2015 edition)</span>.', ar: 'استناداً إلى <span class="highlight-text">مدونة أخلاقيات الممرضين للجمعية الأمريكية للتمريض (إصدار 2015)</span>.' }
+                        ], 'الجمعية الأمريكية للتمريض:'),
+                        card('Overview of the Nine Provisions · نظرة عامة على الأحكام التسعة', [
+                            { en: '1. <span class="highlight-text">Respect</span> — Core ethical responsibility', ar: '1. <span class="highlight-text">الاحترام</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '2. <span class="highlight-text">Patient commitment</span> — Core ethical responsibility', ar: '2. <span class="highlight-text">الالتزام بالمريض</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '3. <span class="highlight-text">Rights and safety</span> — Core ethical responsibility', ar: '3. <span class="highlight-text">الحقوق والسلامة</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '4. <span class="highlight-text">Accountability</span> — Core ethical responsibility', ar: '4. <span class="highlight-text">المساءلة</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '5. <span class="highlight-text">Duties to self</span> — Core ethical responsibility', ar: '5. <span class="highlight-text">الواجبات تجاه الذات</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '6. <span class="highlight-text">Ethical workplace</span> — Core ethical responsibility', ar: '6. <span class="highlight-text">بيئة عمل أخلاقية</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '7. <span class="highlight-text">Professional advancement</span> — Core ethical responsibility', ar: '7. <span class="highlight-text">تطوير المهنة</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '8. <span class="highlight-text">Collaboration</span> — Core ethical responsibility', ar: '8. <span class="highlight-text">التعاون</span> — المسؤولية الأخلاقية الأساسية' },
+                            { en: '9. <span class="highlight-text">Social justice</span> — Core ethical responsibility', ar: '9. <span class="highlight-text">العدالة الاجتماعية</span> — المسؤولية الأخلاقية الأساسية' }
+                        ], 'نظرة عامة على الأحكام التسعة:')
+                    ]
+                },
+                {
+                    title: 'ANA Code of Ethics: Provisions 1-3 · الأحكام 1-3',
+                    cards: [
+                        card('Provision 1: Respect for Every Person · الحكم الأول: احترام كل إنسان', [
+                            { en: 'The nurse practices with compassion and respect for the inherent dignity, worth, and unique attributes of every person.', ar: 'يمارس الممرض عمله برحمة واحترام الكرامة الإنسانية والقيمة والسمات الفريدة لكل شخص.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: dignity, compassion, cultural sensitivity and non-discrimination.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: الكرامة والرحمة ومراعاة الاختلافات الثقافية وعدم التمييز.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الأول: احترام كل إنسان'),
+                        card('Provision 2: Commitment to the Patient · الحكم الثاني: الالتزام تجاه المريض', [
+                            { en: 'The nurse\'s primary commitment is to the patient, whether an individual, family, group, community, or population.', ar: 'يكون الالتزام الأساسي للممرض تجاه المريض، سواء أكان فرداً أم أسرة أم مجموعة أم مجتمعاً أم فئة سكانية.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: patient-centred care, trust, preferences and shared decisions.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: الرعاية المتمحورة حول المريض والثقة والتفضيلات والقرارات المشتركة.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الثاني: الالتزام تجاه المريض'),
+                        card('Provision 3: Rights, Health and Safety · الحكم الثالث: الحقوق والصحة والسلامة', [
+                            { en: 'The nurse promotes, advocates for, and protects the rights, health, and safety of the patient.', ar: 'يعزز الممرض حقوق المريض وصحته وسلامته، ويدافع عنها ويحميها.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: advocacy, privacy, confidentiality, informed consent and speaking up about risks.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: المناصرة والخصوصية والسرية والموافقة المستنيرة والإبلاغ عن المخاطر.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الثالث: الحقوق والصحة والسلامة')
+                    ]
+                },
+                {
+                    title: 'ANA Code of Ethics: Provisions 4-6 · الأحكام 4-6',
+                    cards: [
+                        card('Provision 4: Authority and Accountability · الحكم الرابع: السلطة والمساءلة والمسؤولية', [
+                            { en: 'The nurse has authority, accountability, and responsibility for nursing practice; makes decisions and takes action to promote health and provide optimal care.', ar: 'للممرض سلطة على ممارسته المهنية، وهو مسؤول وخاضع للمساءلة عنها، ويتخذ القرارات والإجراءات التي تعزز الصحة وتوفر أفضل رعاية ممكنة.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: safe clinical judgment, appropriate delegation, documentation and accountability.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: الحكم السريري الآمن والتفويض المناسب والتوثيق وتحمل المسؤولية.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الرابع: السلطة والمساءلة والمسؤولية'),
+                        card('Provision 5: Duties to Self · الحكم الخامس: الواجبات تجاه الذات', [
+                            { en: 'The nurse owes the same duties to self as to others, including promoting health and safety, preserving integrity, maintaining competence, and pursuing personal and professional growth.', ar: 'للممرض تجاه نفسه واجبات مماثلة لواجباته تجاه الآخرين، تشمل تعزيز الصحة والسلامة، والحفاظ على النزاهة، والكفاءة، والنمو الشخصي والمهني.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: self-care, professional boundaries, lifelong learning and personal integrity.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: العناية بالذات والحدود المهنية والتعلم المستمر والنزاهة الشخصية.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الخامس: الواجبات تجاه الذات'),
+                        card('Provision 6: Ethical Work Environment · الحكم السادس: بيئة العمل الأخلاقية', [
+                            { en: 'The nurse establishes, maintains, and improves the ethical environment of the work setting and conditions that support safe, quality health care.', ar: 'يسهم الممرض في إنشاء بيئة العمل الأخلاقية والمحافظة عليها وتحسينها، وفي توفير ظروف تدعم رعاية صحية آمنة وعالية الجودة.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: respectful culture, safe staffing, fairness, teamwork and addressing bullying.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: ثقافة الاحترام والتوظيف الآمن والعدالة والعمل الجماعي ومواجهة التنمر.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم السادس: بيئة العمل الأخلاقية')
+                    ]
+                },
+                {
+                    title: 'ANA Code of Ethics: Provisions 7-9 · الأحكام 7-9',
+                    cards: [
+                        card('Provision 7: Advancing the Profession · الحكم السابع: تطوير المهنة', [
+                            { en: 'The nurse advances the profession through research, scholarly inquiry, professional standards development, and the generation of nursing and health policy.', ar: 'يطور الممرض المهنة من خلال البحث والاستقصاء العلمي وتطوير المعايير المهنية والمساهمة في صياغة سياسات التمريض والصحة.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: evidence-based practice, research integrity, education, innovation and policy development.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: الممارسة القائمة على الأدلة ونزاهة البحث والتعليم والابتكار وتطوير السياسات.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم السابع: تطوير المهنة'),
+                        card('Provision 8: Collaboration and Human Rights · الحكم الثامن: التعاون وحقوق الإنسان', [
+                            { en: 'The nurse collaborates with other health professionals and the public to protect human rights, promote health diplomacy, and reduce health disparities.', ar: 'يتعاون الممرض مع المهنيين الصحيين الآخرين والجمهور لحماية حقوق الإنسان وتعزيز الدبلوماسية الصحية وتقليل الفوارق الصحية.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: interprofessional collaboration, community partnership, inclusion and equitable access.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: التعاون بين المهن والشراكة المجتمعية والدمج وإتاحة الرعاية بعدالة.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم الثامن: التعاون وحقوق الإنسان'),
+                        card('Provision 9: Nursing Values and Social Justice · الحكم التاسع: قيم التمريض والعدالة الاجتماعية', [
+                            { en: 'The nursing profession, through its professional organizations, articulates nursing values, maintains professional integrity, and integrates social justice into nursing and health policy.', ar: 'توضح مهنة التمريض، من خلال منظماتها المهنية، قيم التمريض وتحافظ على نزاهة المهنة وتدمج مبادئ العدالة الاجتماعية في سياسات التمريض والصحة.' },
+                            { en: '<span class="highlight-text">Practical focus:</span> Focus: professional advocacy, ethical policy, social justice and reducing inequities.', ar: '<span class="highlight-text">التطبيق العملي:</span> التركيز: المناصرة المهنية والسياسات الأخلاقية والعدالة الاجتماعية والحد من أوجه عدم الإنصاف.' },
+                            { en: '<span class="highlight-text">Reflection:</span> How can this provision guide a nurse\'s daily decisions?', ar: '<span class="highlight-text">للتأمل:</span> كيف يمكن لهذا الحكم أن يوجّه القرارات اليومية للممرض؟' }
+                        ], 'الحكم التاسع: قيم التمريض والعدالة الاجتماعية')
+                    ]
+                },
+                {
+                    title: 'Reference and Important Update · المرجع وتحديث مهم',
+                    cards: [
+                        card('Primary reference · المرجع الأساسي', [
+                            { en: 'American Nurses Association (ANA). (2015). <span class="highlight-text">Code of Ethics for Nurses with Interpretive Statements</span>.', ar: 'الجمعية الأمريكية للتمريض (2015). <span class="highlight-text">مدونة أخلاقيات التمريض مع البيانات التفسيرية</span>.' },
+                            { en: 'Official ANA source: <span class="highlight-text">https://codeofethics.ana.org/provisions</span>', ar: 'المصدر الرسمي للجمعية الأمريكية للتمريض: <span class="highlight-text">https://codeofethics.ana.org/provisions</span>' }
+                        ], 'المرجع الأساسي:'),
+                        card('Important update · تحديث مهم', [
+                            { en: 'The ANA revised the Code in <span class="highlight-text">2025</span> and added a <span class="highlight-text">tenth provision</span>. This presentation intentionally covers the <span class="highlight-text">nine-provision 2015 edition</span>, as requested.', ar: 'راجعت الجمعية الأمريكية للتمريض المدونة في عام <span class="highlight-text">2025</span> وأضافت <span class="highlight-text">حكماً عاشراً</span>. يقتصر هذا العرض عمداً على <span class="highlight-text">إصدار 2015 ذي الأحكام التسعة</span>، وفقاً للطلب.' },
+                            { en: 'Use this teaching summary alongside applicable laws, professional regulations and institutional policies.', ar: 'يُستخدم هذا الملخص التعليمي إلى جانب القوانين واللوائح المهنية وسياسات المؤسسة المعمول بها.' }
+                        ], 'تحديث مهم:')
+                    ]
+                }
+            ]
+        };
+        // ================================================================
+        //  DATA: LECTURE 3 — ETHICAL DILEMMA
+        // ================================================================
+        const ethicsData3 = {
+            titleEn: 'Lecture 3',
+            titleAr: 'المحاضرة الثالثة',
+            titleNameEn: 'Ethical Dilemma',
+            titleNameAr: 'المعضلة الأخلاقية',
+            slides: [
+                {
+                    title: 'Introduction & Definitions · مقدمة وتعريفات',
+                    cards: [
+                        card('Ethical Dilemma · المعضلة الأخلاقية', [
+                            { en: 'An ethical dilemma is a <span class="highlight-text">complex situation</span> that often involves an <span class="highlight-text">apparent mental conflict between moral imperatives</span>, in which to obey one would result in <span class="highlight-text">transgressing another</span>.', ar: 'المعضلة الأخلاقية هي <span class="highlight-text">موقف معقد</span> غالباً ما ينطوي على <span class="highlight-text">صراع ذهني ظاهري بين الواجبات الأخلاقية</span>، بحيث تؤدي إطاعة أحدها إلى <span class="highlight-text">تجاوز الآخر</span>.' }
+                        ], 'المعضلة الأخلاقية:'),
+                        card('Ethical Dilemma: Conflict of Principles · المعضلة الأخلاقية: صراع المبادئ', [
+                            { en: 'An ethical dilemma occurs when there is a <span class="highlight-text">conflict between two or more ethical principles</span>.', ar: 'تحدث المعضلة الأخلاقية عندما يكون هناك <span class="highlight-text">صراع بين مبدأين أخلاقيين أو أكثر</span>.' },
+                            { en: 'Ethical dilemmas are situations of conflicting requirements for which <span class="highlight-text">there is no right or wrong option</span>. The most beneficial decision depends on the circumstances.', ar: 'المعضلات الأخلاقية هي مواقف ذات متطلبات متضاربة <span class="highlight-text">لا يوجد فيها خيار صحيح أو خاطئ</span>. يعتمد القرار الأكثر فائدة على الظروف.' }
+                        ], 'صراع المبادئ:'),
+                        card('Moral · الأخلاقي', [
+                            { en: 'A moral belief is the <span class="highlight-text">personal conviction</span> that something is absolutely right or wrong in all situations.', ar: 'المعتقد الأخلاقي هو <span class="highlight-text">قناعة شخصية</span> بأن شيئاً ما صحيح أو خاطئ تماماً في جميع المواقف.' }
+                        ], 'الأخلاقي:'),
+                        card('Moral Dilemma · المعضلة المعنوية', [
+                            { en: 'The problem exists because <span class="highlight-text">one knows what is right but does not want to do it</span>.', ar: 'تنشأ المشكلة لأن <span class="highlight-text">الشخص يعرف ما هو الصواب لكنه لا يريد فعله</span>.' }
+                        ], 'المعضلة المعنوية:')
+                    ]
+                },
+                {
+                    title: 'Types of Ethical Dilemma · أنواع المعضلات الأخلاقية',
+                    cards: [
+                        card('(1) Absolute or Pure Ethical Dilemma · المعضلة المطلقة', [
+                            { en: 'Only occurs when <span class="highlight-text">two (or more) ethical standards apply to a situation but are in conflict with each other</span>.', ar: 'تحدث فقط عندما <span class="highlight-text">ينطبق معياران (أو أكثر) أخلاقيان على موقف ما لكنهما متعارضان</span>.' },
+                            { en: 'Example: A health care provider in a rural community with limited mental health services is consulted on a patient with agoraphobia (fear of open and public spaces). Although this problem is outside the clinician\'s general competence, the limited options for treatment, coupled with the patient\'s discomfort in being too far from home, would likely mean the patient might not receive any services if the clinician declined on the basis of a lack of competence.', ar: 'مثال: مقدم رعاية صحية في مجتمع ريفي بخدمات صحة نفسية محدودة يُستشار بشأن مريض يعاني من رهاب الخلاء (الخوف من الأماكن المفتوحة والعامة). على الرغم من أن هذه المشكلة خارج نطاق كفاءة الطبيب العامة، فإن الخيارات المحدودة للعلاج، مقترنة بعدم ارتياح المريض لبعده عن المنزل، من المحتمل أن تعني عدم حصول المريض على أي خدمات إذا رفض الطبيب على أساس نقص الكفاءة.' }
+                        ], 'المعضلة المطلقة:'),
+                        card('(2) Approximate Ethical Dilemmas · المعضلات التقريبية', [
+                            { en: 'Complicated situations that require a decision but may also involve <span class="highlight-text">conflicts between values, laws, and policies</span>. Although not absolute ethical dilemmas, they are considered "approximate" dilemmas.', ar: 'مواقف معقدة تتطلب قراراً لكنها قد تنطوي أيضاً على <span class="highlight-text">صراعات بين القيم والقوانين والسياسات</span>. على الرغم من أنها ليست معضلات أخلاقية مطلقة، إلا أنها تُعتبر معضلات "تقريبية".' },
+                            { en: 'Example: A health care provider is legally obligated to report child or domestic abuse and has concerns about releasing information. The provider may experience tension between the <span class="highlight-text">legal requirement to report</span> and the <span class="highlight-text">desire to respect confidentiality</span>.', ar: 'مثال: مقدم رعاية صحية ملزم قانونياً بالإبلاغ عن إساءة معاملة الأطفال أو العنف الأسري ولديه مخاوف بشأن الإفصاح عن المعلومات. قد يعاني مقدم الرعاية من توتر بين <span class="highlight-text">الالتزام القانوني بالإبلاغ</span> و<span class="highlight-text">الرغبة في احترام السرية</span>.' }
+                        ], 'المعضلات التقريبية:')
+                    ]
+                },
+                {
+                    title: 'How to Resolve the Ethical Dilemma · كيفية حل المعضلة',
+                    cards: [
+                        card('How to Resolve · كيفية الحل', [
+                            { en: 'This can be done <span class="highlight-text">individually or in a group process</span> such as a multidisciplinary team or a department.', ar: 'يمكن القيام بذلك <span class="highlight-text">بشكل فردي أو في عملية جماعية</span> مثل فريق متعدد التخصصات أو قسم.' }
+                        ], 'كيفية الحل:'),
+                        card('Preliminary Analysis · التحليل الأولي', [
+                            { en: '1. Determine if it is an <span class="highlight-text">absolute or approximate dilemma</span>.', ar: '1. تحديد ما إذا كانت <span class="highlight-text">معضلة مطلقة أم تقريبية</span>.' },
+                            { en: '2. Distinguish between <span class="highlight-text">personal and professional dimensions</span>.', ar: '2. التمييز بين <span class="highlight-text">الأبعاد الشخصية والمهنية</span>.' },
+                            { en: '3. Identify the <span class="highlight-text">ethical, moral, legal, and values</span> considerations.', ar: '3. تحديد الاعتبارات <span class="highlight-text">الأخلاقية والمعنوية والقانونية والقيمية</span>.' },
+                            { en: 'Then an <span class="highlight-text">ethical decision-making model</span> can be appropriately applied.', ar: 'ثم يمكن تطبيق <span class="highlight-text">نموذج اتخاذ القرار الأخلاقي</span> بشكل مناسب.' }
+                        ], 'التحليل الأولي:'),
+                        card('Key Questions to Ask · أسئلة رئيسية', [
+                            { en: '1. <span class="highlight-text">Who</span> are the key of the problem? Who is involved?', ar: '1. <span class="highlight-text">من</span> هم أطراف المشكلة الرئيسيون؟ من المتورط؟' },
+                            { en: '2. <span class="highlight-text">What</span> is the proposed action to be evaluated as ethical or unethical?', ar: '2. <span class="highlight-text">ما</span> هو الإجراء المقترح تقييمه كأخلاقي أو غير أخلاقي؟' },
+                            { en: '3. Are there relevant <span class="highlight-text">legal issues</span>?', ar: '3. هل هناك <span class="highlight-text">قضايا قانونية</span> ذات صلة؟' },
+                            { en: '4. Are there <span class="highlight-text">other standards</span> which apply?', ar: '4. هل هناك <span class="highlight-text">معايير أخرى</span> تنطبق؟' },
+                            { en: '5. What is the <span class="highlight-text">purpose</span> of the proposed action?', ar: '5. ما هو <span class="highlight-text">الغرض</span> من الإجراء المقترح؟' },
+                            { en: '6. What are the <span class="highlight-text">alternative actions</span>?', ar: '6. ما هي <span class="highlight-text">الإجراءات البديلة</span>؟' },
+                            { en: '7. What other <span class="highlight-text">values and/or moral philosophy</span> pertains to the dilemma?', ar: '7. ما هي <span class="highlight-text">القيم و/أو الفلسفة الأخلاقية</span> الأخرى المتعلقة بالمعضلة؟' },
+                            { en: '8. <span class="highlight-text">Who has the responsibility</span> to make the decision? Who has the right?', ar: '8. <span class="highlight-text">من يتحمل المسؤولية</span> لاتخاذ القرار؟ من له الحق؟' }
+                        ], 'أسئلة رئيسية:')
+                    ]
+                },
+                {
+                    title: 'Common Ethical Dilemmas (1-3) · المعضلات الشائعة (1-3)',
+                    cards: [
+                        card('(1) Patient Freedom vs. Nurse Control · حرية المريض مقابل سيطرة الممرض', [
+                            { en: 'Nurses are highly educated and aware of the best clinical course. But what happens when a <span class="highlight-text">patient rejects medical advice</span> and makes a decision that may result in less optimal outcomes?', ar: 'الممرضون مدربون تعليماً عالياً وواعون بأفضل مسار سريري. لكن ماذا يحدث عندما <span class="highlight-text">يرفض المريض النصيحة الطبية</span> ويتخذ قراراً قد يؤدي إلى نتائج أقل مثالية؟' },
+                            { en: 'From deciding whether a labor patient would benefit from pain medication, to encouraging a patient to eat when refusing food, nurses <span class="highlight-text">walk a fine line every day</span>.', ar: 'من تحديد ما إذا كانت المريضة في المخاض ستستفيد من مسكنات الألم، إلى تشجيع المريض على الأكل عند رفضه، <span class="highlight-text">يسير الممرضون على خط رفيع كل يوم</span>.' },
+                            { en: 'While nurses do not sign the Hippocratic Oath, they are still <span class="highlight-text">bound by the promise</span> to devote themselves to the welfare of patients and live up to the profession\'s standards.', ar: 'على الرغم من أن الممرضين لا يوقعون قسم أبقراط، إلا أنهم لا يزالون <span class="highlight-text">ملتزمين بالوعد</span> بتكريس أنفسهم لرفاهية المرضى والارتقاء إلى معايير المهنة.' }
+                        ], 'حرية المريض مقابل سيطرة الممرض:'),
+                        card('(2) Reproductive Rights · الحقوق الإنجابية', [
+                            { en: 'The <span class="highlight-text">pro-choice vs. pro-life</span> argument is intensely personal, based on an individual\'s core values and beliefs.', ar: 'جدال <span class="highlight-text">الاختيار مقابل الحياة</span> شخصي للغاية، يعتمد على القيم والمعتقدات الأساسية للفرد.' },
+                            { en: 'If you are pro-life, can you support a patient\'s right to an abortion? If you are pro-choice, can you respect a patient\'s choice to continue a pregnancy even if it threatens her life?', ar: 'إذا كنت مؤيداً للحياة، هل يمكنك دعم حق المريضة في الإجهاض؟ إذا كنت مؤيداً للاختيار، هل يمكنك احترام اختيار المريضة لمواصلة الحمل حتى لو كان يهدد حياتها؟' },
+                            { en: 'With more than <span class="highlight-text">208 million pregnancies worldwide every year</span>, nurses can expect to face this dilemma on any shift.', ar: 'مع أكثر من <span class="highlight-text">208 مليون حمل عالمياً كل عام</span>، يمكن للممرضين توقع مواجهة هذه المعضلة في أي وردية.' }
+                        ], 'الحقوق الإنجابية:'),
+                        card('(3) Honesty vs. Information · الصدق مقابل المعلومات', [
+                            { en: 'Families often <span class="highlight-text">withhold truthful information</span> to "protect" a patient from emotional distress.', ar: 'غالباً ما تختار العائلات <span class="highlight-text">حجب المعلومات الصادقة</span> "لحماية" المريض من الضيق العاطفي.' },
+                            { en: 'Does a patient have the <span class="highlight-text">right to know everything</span> about their condition, even if sharing information causes harm? Is honesty always best?', ar: 'هل للمريض <span class="highlight-text">الحق في معرفة كل شيء</span> عن حالته، حتى لو تسبب مشاركة المعلومات في ضرر؟ هل الصدق دائماً أفضل؟' },
+                            { en: 'What if sparing a patient this information can promote happier, less stressful final days? Deciding what information will be shared — and how and when — is a difficult part of a nurse\'s responsibilities.', ar: 'ماذا لو كان تجنيب المريض هذه المعلومات يعزز أياماً أخيرة أكثر سعادة؟ تحديد المعلومات التي ستُشارك — وكيف ومتى — جزء صعب من مسؤوليات الممرض.' }
+                        ], 'الصدق مقابل المعلومات:')
+                    ]
+                },
+                {
+                    title: 'Common Ethical Dilemmas (4-5) · المعضلات الشائعة (4-5)',
+                    cards: [
+                        card('(4) Minor Dilemma · معضلة القاصرين', [
+                            { en: 'Working with children presents unique ethical challenges. Nurses must consider the <span class="highlight-text">best interests of the patient</span> while balancing the wishes, beliefs and values of the family.', ar: 'العمل مع الأطفال يطرح تحديات أخلاقية فريدة. يجب على الممرضين مراعاة <span class="highlight-text">مصالح المريض الفضلى</span> مع موازنة رغبات الأسرة ومعتقداتها وقيمها.' },
+                            { en: 'While parents face difficult decisions too, the nurse\'s <span class="highlight-text">ultimate responsibility is to the patient</span>.', ar: 'بينما يواجه الآباء قرارات صعبة أيضاً، فإن <span class="highlight-text">المسؤولية النهائية للممرض تجاه المريض</span>.' },
+                            { en: 'Ethical issues related to <span class="highlight-text">privacy</span> can arise with minors. While they have basic privacy rights, the law requires disclosure of certain information to parents — information minors may not want disclosed. Nurses benefit from understanding law and hospital policy.', ar: 'يمكن أن تنشأ قضايا أخلاقية متعلقة <span class="highlight-text">بالخصوصية</span> مع القاصرين. رغم أن لديهم حقوق خصوصية أساسية، إلا أن القانون يتطلب الإفصاح عن معلومات معينة للآباء — وهي معلومات قد لا يريد القاصرون الإفصاح عنها. يستفيد الممرضون من فهم القانون وسياسة المستشفى.' }
+                        ], 'معضلة القاصرين:'),
+                        card('(5) Resource Management · إدارة الموارد', [
+                            { en: 'If a patient is in a <span class="highlight-text">medically futile, vegetative state</span>, the cost of maintenance is high. At what point do you draw the line and redirect resources to patients for whom they could be truly life-saving?', ar: 'إذا كان المريض في <span class="highlight-text">حالة إنباتية ميؤوس منها طبياً</span>، فإن تكلفة الحفاظ على حياته مرتفعة. في أي نقطة ترسم الخط وتعيد توجيه الموارد إلى مرضى يمكن أن تكون منقذة للحياة حقاً؟' },
+                            { en: 'How do you balance what may be perceived as a <span class="highlight-text">financial decision</span> against what is an entirely personal decision to a grieving family?', ar: 'كيف توازن بين ما قد يُنظر إليه كـ<span class="highlight-text">قرار مالي</span> مقابل قرار شخصي تماماً لعائلة ثكلى؟' },
+                            { en: 'When it comes to clinging to hope for a loved one\'s survival, no resource is poorly spent. Nurses maintain a <span class="highlight-text">"big picture" perspective</span> while dealing with intensely personal situations daily.', ar: 'عندما يتعلق الأمر بالتمسك بالأمل في بقاء أحد الأحباء، لا تُنفق أي موارد بسوء. يحافظ الممرضون على <span class="highlight-text">منظور "الصورة الكبيرة"</span> مع التعامل يومياً مع مواقف شخصية للغاية.' }
+                        ], 'إدارة الموارد:')
+                    ]
+                },
+                {
+                    title: 'Euthanasia · القتل الرحيم',
+                    cards: [
+                        card('(1) Euthanasia · القتل الرحيم', [
+                            { en: 'From Greek origin, euthanasia means <span class="highlight-text">"good, or gentle, death."</span> In current times, it refers to <span class="highlight-text">mercy killing</span> (deliberate ending of life as a humane action).', ar: 'من الأصل اليوناني، يعني القتل الرحيم <span class="highlight-text">"الموت الجيد أو اللطيف"</span>. في العصر الحالي، يشير إلى <span class="highlight-text">القتل بدافع الرحمة</span> (إنهاء الحياة عمداً كعمل إنساني).' }
+                        ], 'القتل الرحيم:'),
+                        card('Types of Euthanasia · أنواع القتل الرحيم', [
+                            { en: '1. <span class="highlight-text">Active euthanasia</span>: "killing" or actively bringing about death.', ar: '1. <span class="highlight-text">القتل الرحيم النشط</span>: "القتل" أو إحداث الموت بنشاط.' },
+                            { en: '2. <span class="highlight-text">Passive euthanasia</span>: "letting die".', ar: '2. <span class="highlight-text">القتل الرحيم السلبي</span>: "السماح بالموت".' },
+                            { en: 'a. <span class="highlight-text">Voluntary</span> — requested by a competent person.', ar: 'أ. <span class="highlight-text">طوعي</span> — يطلبه شخص كفء.' },
+                            { en: 'b. <span class="highlight-text">Involuntary</span> — against the person\'s wishes, or without obtaining the competent person\'s permission.', ar: 'ب. <span class="highlight-text">غير طوعي</span> — ضد رغبات الشخص، أو دون الحصول على إذن الشخص الكفء.' },
+                            { en: 'c. <span class="highlight-text">Non-voluntary</span> — where it is not possible to know the person\'s wishes.', ar: 'ج. <span class="highlight-text">لا إرادي</span> — حيث لا يمكن معرفة رغبات الشخص.' }
+                        ], 'أنواع القتل الرحيم:')
+                    ]
+                },
+                {
+                    title: 'Cloning · الاستنساخ',
+                    cards: [
+                        card('(2) Cloning · الاستنساخ', [
+                            { en: 'The technique of producing a <span class="highlight-text">genetically identical duplicate of an organism</span>.', ar: 'تقنية إنتاج <span class="highlight-text">نسخة متطابقة وراثياً من كائن حي</span>.' }
+                        ], 'الاستنساخ:'),
+                        card('Purpose of Cloning · الغرض من الاستنساخ', [
+                            { en: 'To better engineer offspring in humans and animals.', ar: 'هندسة النسل بشكل أفضل في البشر والحيوانات.' },
+                            { en: 'To produce better livestock.', ar: 'إنتاج مواشي أفضل.' },
+                            { en: 'A means of curing diseases as diabetes and cystic fibrosis.', ar: 'وسيلة لعلاج أمراض مثل السكري والتليف الكيسي.' },
+                            { en: 'Nuclear transfer could help infertile couples or those with genetic disorders produce a child.', ar: 'يمكن أن يساعد نقل النواة الأزواج العقيمين أو المصابين باضطرابات وراثية على إنجاب طفل.' },
+                            { en: 'Could provide children needing organ transplants with a clone born to donate organs.', ar: 'يمكن أن يوفر للأطفال المحتاجين لزراعة أعضاء نسخة مولودة للتبرع بالأعضاء.' },
+                            { en: 'Could provide a copy of a child for a couple whose child had died.', ar: 'يمكن أن يوفر نسخة من طفل لزوجين توفي طفلهما.' }
+                        ], 'الغرض من الاستنساخ:'),
+                        card('Why We Should Not Use Cloning · لماذا لا يجب استخدامه', [
+                            { en: '1. The biggest problem is the <span class="highlight-text">decline in genetic diversity</span> (same genetic material).', ar: '1. أكبر مشكلة هي <span class="highlight-text">تراجع التنوع الجيني</span> (نفس المادة الوراثية).' },
+                            { en: '2. If a population has the same genetic information, <span class="highlight-text">disease would wipe out the entire population</span>.', ar: '2. إذا كان لمجموعة نفس المعلومات الوراثية، فإن <span class="highlight-text">المرض سيقضي على المجموعة بأكملها</span>.' },
+                            { en: '3. Errors occur: it took <span class="highlight-text">277 tries to produce Dolly</span> with abnormalities.', ar: '3. تحدث أخطاء: استغرق إنتاج النعجة دولي <span class="highlight-text">277 محاولة</span> مع تشوهات.' },
+                            { en: '4. Religious organizations claim cloning <span class="highlight-text">does not respect that humans have souls</span>.', ar: '4. تدعي المنظمات الدينية أن الاستنساخ <span class="highlight-text">لا يحترم أن البشر لديهم أرواح</span>.' },
+                            { en: '5. Religious organizations consider cloning <span class="highlight-text">unnatural</span>, taking God\'s work into our hands.', ar: '5. تعتبر المنظمات الدينية الاستنساخ <span class="highlight-text">غير طبيعي</span>، وأخذ عمل الله في أيدينا.' }
+                        ], 'لماذا لا يجب استخدامه:')
+                    ]
+                },
+                {
+                    title: 'Abortion & Brain Death · الإجهاض والموت الدماغي',
+                    cards: [
+                        card('(3) Abortion · الإجهاض', [
+                            { en: 'The <span class="highlight-text">termination of pregnancy before the viability of the fetus</span> — before the end of the 6th month of gestation.', ar: '<span class="highlight-text">إنهاء الحمل قبل قابلية الجنين للحياة</span> — قبل نهاية الشهر السادس من الحمل.' }
+                        ], 'الإجهاض:'),
+                        card('Moral Arguments · الحجج الأخلاقية', [
+                            { en: '1. Arguments about the <span class="highlight-text">moral status of the fetus</span>.', ar: '1. حجج حول <span class="highlight-text">الوضع الأخلاقي للجنين</span>.' },
+                            { en: '2. <span class="highlight-text">Arguments from potential</span>.', ar: '2. <span class="highlight-text">حجج من الإمكانات</span>.' },
+                            { en: '3. Arguments from a <span class="highlight-text">woman\'s right to reproductive autonomy</span>.', ar: '3. حجج من <span class="highlight-text">حق المرأة في الاستقلالية الإنجابية</span>.' },
+                            { en: 'Legal issue: These abortions occur despite Crimes Acts <span class="highlight-text">"recognizing the concept of unlawful abortion"</span>.', ar: 'قضية قانونية: تحدث هذه الإجهاضات رغم أن قوانين الجرائم <span class="highlight-text">"تعترف بمفهوم الإجهاض غير القانوني"</span>.' }
+                        ], 'الحجج الأخلاقية:'),
+                        card('(4) Brain Death · الموت الدماغي', [
+                            { en: 'The person\'s <span class="highlight-text">heart is still beating but the person is dead by "redefinition"</span>.', ar: 'لا يزال <span class="highlight-text">قلب الشخص ينبض لكنه ميت "بالتعريف الجديد"</span>.' }
+                        ], 'الموت الدماغي:'),
+                        card('Conditions for Diagnosis · شروط التشخيص', [
+                            { en: '1. The patient is <span class="highlight-text">deeply comatose</span>:', ar: '1. المريض في <span class="highlight-text">غيبوبة عميقة</span>:' },
+                            { en: '   - No suspicion this is due to <span class="highlight-text">depressant drugs</span>.', ar: '   - لا شك في أن هذا بسبب <span class="highlight-text">الأدوية المثبطة</span>.' },
+                            { en: '   - Primary <span class="highlight-text">hypothermia</span> as a cause should be excluded.', ar: '   - يجب استبعاد <span class="highlight-text">انخفاض حرارة الجسم</span> الأولي كسبب.' },
+                            { en: '   - <span class="highlight-text">Metabolic and endocrine disturbances</span> should be excluded.', ar: '   - يجب استبعاد <span class="highlight-text">الاضطرابات الأيضية والغدد الصماء</span>.' },
+                            { en: '2. The patient is on a <span class="highlight-text">ventilator</span> because spontaneous respiration became inadequate.', ar: '2. المريض على <span class="highlight-text">جهاز التنفس الصناعي</span> لأن التنفس التلقائي أصبح غير كافٍ.' },
+                            { en: '3. The cause leading to brain death should be <span class="highlight-text">fully established</span>.', ar: '3. يجب أن يكون السبب المؤدي للموت الدماغي <span class="highlight-text">مثبتاً بالكامل</span>.' }
+                        ], 'شروط التشخيص:')
+                    ]
+                },
+                {
+                    title: 'Ethical Conflicts & Consequences · الصراعات والعواقب',
+                    cards: [
+                        card('(5) Ethical Conflicts · الصراعات الأخلاقية', [
+                            { en: 'The nurse often is caught in a dilemma involving <span class="highlight-text">what you ought to do</span> (based on one principle) and <span class="highlight-text">what you ought not to do</span> (based on another).', ar: 'غالباً ما يقع الممرض في معضلة تتعلق <span class="highlight-text">بما يجب فعله</span> (بناءً على مبدأ) و<span class="highlight-text">ما لا يجب فعله</span> (بناءً على آخر).' },
+                            { en: 'Example: Should you tell a breast cancer patient the complete truth, or soft-pedal the bad news because it might cause loss of hope? The dilemma is a conflict between <span class="highlight-text">veracity and non-maleficence</span>.', ar: 'مثال: هل تخبر مريضة سرطان الثدي بالحقيقة الكاملة، أم تلطّف الأخبار السيئة لأنها قد تسبب فقدان الأمل؟ المعضلة صراع بين <span class="highlight-text">الصدق وعدم الإضرار</span>.' },
+                            { en: 'The principle of <span class="highlight-text">autonomy</span> is also involved. Not telling violates autonomy by denying the patient the right to make an informed choice.', ar: 'مبدأ <span class="highlight-text">الاستقلالية</span> متورط أيضاً. عدم الإخبار ينتهك الاستقلالية بحرمان المريضة من حق اتخاذ قرار مستنير.' }
+                        ], 'الصراعات الأخلاقية:'),
+                        card('Consequences of Unethical Behaviors · عواقب السلوكيات غير الأخلاقية', [
+                            { en: 'Criminal charges and/or fines.', ar: 'اتهامات جنائية و/أو غرامات.' },
+                            { en: 'Lawsuits.', ar: 'دعاوى قضائية.' },
+                            { en: 'Ruined careers.', ar: 'مهن مدمرة.' },
+                            { en: 'Injured organization reputation.', ar: 'سمعة مؤسسية متضررة.' },
+                            { en: 'Wasted time.', ar: 'وقت ضائع.' },
+                            { en: 'Low morale.', ar: 'روح معنوية منخفضة.' },
+                            { en: 'Recruiting difficulties.', ar: 'صعوبات في التوظيف.' },
+                            { en: 'Oppressive legislation.', ar: 'تشريعات قمعية.' },
+                            { en: 'Fraud and scandals.', ar: 'احتيال وفضائح.' }
+                        ], 'عواقب السلوكيات غير الأخلاقية:')
+                    ]
+                },
+                {
+                    title: 'Ethical Frameworks for Decision Making · الأطر الأخلاقية',
+                    cards: [
+                        card('Ethical Frameworks · الأطر الأخلاقية', [
+                            { en: 'Ethical frameworks guide individuals in <span class="highlight-text">solving ethical dilemmas</span>. They do not solve the problem but assist in clarifying <span class="highlight-text">personal values and beliefs</span>.', ar: 'توجه الأطر الأخلاقية الأفراد في <span class="highlight-text">حل المعضلات</span>. لا تحل المشكلة لكنها تساعد في توضيح <span class="highlight-text">القيم والمعتقدات الشخصية</span>.' },
+                            { en: 'The four most commonly used are <span class="highlight-text">utilitarianism, duty-based reasoning, rights-based reasoning, and intuitionism</span>.', ar: 'الأربعة الأكثر استخداماً هي <span class="highlight-text">النفعية، التفكير القائم على الواجب، التفكير القائم على الحقوق، والحدسية</span>.' }
+                        ], 'الأطر الأخلاقية:'),
+                        card('(1) Teleological / Utilitarianism · النظرية الغائية / النفعية', [
+                            { en: 'Also called <span class="highlight-text">utilitarianism or consequentialist theory</span>.', ar: 'تسمى أيضاً <span class="highlight-text">النظرية النفعية أو العواقبية</span>.' },
+                            { en: 'Encourages decisions based on the <span class="highlight-text">greatest good for the greatest number of people</span>.', ar: 'تشجع القرارات بناءً على <span class="highlight-text">أكبر خير لأكبر عدد من الناس</span>.' }
+                        ], 'النظرية الغائية:'),
+                        card('(2) Deontological Theory · النظرية الواجبية', [
+                            { en: 'Judges whether an action is <span class="highlight-text">right or wrong regardless of consequences</span>.', ar: 'تحكم على ما إذا كان الإجراء <span class="highlight-text">صحيحاً أم خاطئاً بغض النظر عن العواقب</span>.' },
+                            { en: 'Based on <span class="highlight-text">Emanuel Kant</span>\'s 18th-century philosophy.', ar: 'مبنية على فلسفة <span class="highlight-text">إيمانويل كانط</span> في القرن الثامن عشر.' },
+                            { en: 'Uses both <span class="highlight-text">duty-based and rights-based reasoning</span>.', ar: 'تستخدم <span class="highlight-text">التفكير القائم على الواجب والحقوق</span> معاً.' }
+                        ], 'النظرية الواجبية:'),
+                        card('(3) Duty-Based Reasoning · التفكير القائم على الواجب', [
+                            { en: 'Some decisions <span class="highlight-text">must be made because there is a duty</span> to do or refrain from something.', ar: 'بعض القرارات <span class="highlight-text">يجب اتخاذها لأن هناك واجباً</span> لفعل شيء أو الامتناع عنه.' }
+                        ], 'التفكير القائم على الواجب:'),
+                        card('(4) Rights-Based Reasoning · التفكير القائم على الحقوق', [
+                            { en: 'Based on the belief that some things are <span class="highlight-text">a person\'s just due</span>. Rights differ from needs, wants, or desires.', ar: 'مبني على أن بعض الأشياء هي <span class="highlight-text">حق مكتسب للشخص</span>. الحقوق تختلف عن الاحتياجات أو الرغبات.' }
+                        ], 'التفكير القائم على الحقوق:'),
+                        card('(5) Intuitionist Framework · الإطار الحدسي', [
+                            { en: 'Reviews each ethical problem on a <span class="highlight-text">case-by-case basis</span>, comparing weights of goals, duties, and rights.', ar: 'يراجع كل مشكلة على <span class="highlight-text">أساس كل حالة</span>، بمقارنة أوزان الأهداف والواجبات والحقوق.' },
+                            { en: 'Weighting is determined primarily by <span class="highlight-text">intuition</span> — what the decision maker believes is right for that situation.', ar: 'يُحدد الترجيح أساساً عن طريق <span class="highlight-text">الحدس</span> — ما يعتقد صانع القرار أنه صحيح لتلك الحالة.' }
+                        ], 'الإطار الحدسي:')
+                    ]
+                },
+                {
+                    title: 'Problem Solving & Nurse Manager Role · حل المشكلات ودور المدير',
+                    cards: [
+                        card('Ethical Problem Solving · حل المشكلات الأخلاقية', [
+                            { en: 'Ethical concepts and <span class="highlight-text">problem-solving skills</span> must be taught as part of all decision making.', ar: 'يجب تدريس المفاهيم الأخلاقية و<span class="highlight-text">مهارات حل المشكلات</span> كجزء من جميع عمليات اتخاذ القرار.' },
+                            { en: 'Much difficulty in ethical decisions comes from a <span class="highlight-text">lack of formal education about problem solving</span>.', ar: 'كثير من الصعوبة في القرارات الأخلاقية يأتي من <span class="highlight-text">نقص التعليم الرسمي حول حل المشكلات</span>.' },
+                            { en: 'Many nurses use <span class="highlight-text">outcomes as the sole basis</span> for judging decision quality — but outcomes alone <span class="highlight-text">cannot assess the quality of problem solving</span>.', ar: 'يستخدم العديد من الممرضين <span class="highlight-text">النتائج كأساس وحيد</span> للحكم على جودة القرار — لكن النتائج وحدها <span class="highlight-text">لا يمكنها تقييم جودة حل المشكلات</span>.' },
+                            { en: 'Many variables affect outcomes, some beyond the problem solver\'s control. Even the most ethical actions can have undesirable consequences.', ar: 'تؤثر متغيرات كثيرة على النتائج، بعضها خارج سيطرة صانع القرار. حتى الإجراءات الأكثر أخلاقية يمكن أن تكون لها عواقب غير مرغوبة.' },
+                            { en: 'Quality should be evaluated by the <span class="highlight-text">process used to make the decision</span>.', ar: 'يجب تقييم الجودة من خلال <span class="highlight-text">العملية المستخدمة لاتخاذ القرار</span>.' },
+                            { en: 'Best decisions stem from <span class="highlight-text">structured problem solving, adequate data collection, and examination of alternatives</span> — even if outcomes are poor.', ar: 'أفضل القرارات تنبع من <span class="highlight-text">حل منظم، جمع بيانات كافٍ، وفحص البدائل</span> — حتى لو كانت النتائج سيئة.' }
+                        ], 'حل المشكلات الأخلاقية:'),
+                        card('Role of Nurse Manager · دور مدير التمريض', [
+                            { en: '1. Consider the <span class="highlight-text">personality characteristics</span> of people.', ar: '1. النظر في <span class="highlight-text">خصائص الشخصية</span> للأشخاص.' },
+                            { en: '2. Make <span class="highlight-text">public statements</span> that ethical behavior is important and expected.', ar: '2. تقديم <span class="highlight-text">بيانات علنية</span> بأن السلوك الأخلاقي مهم ومتوقع.' },
+                            { en: '3. Create a <span class="highlight-text">formal code of ethics</span> articulating organizational values and standards.', ar: '3. إنشاء <span class="highlight-text">مدونة أخلاقيات رسمية</span> تعبر عن قيم المنظمة ومعاييرها.' },
+                            { en: '4. Develop policies specifying <span class="highlight-text">ethical objectives</span>.', ar: '4. تطوير سياسات تحدد <span class="highlight-text">الأهداف الأخلاقية</span>.' },
+                            { en: '5. <span class="highlight-text">Reward ethical behavior</span>.', ar: '5. <span class="highlight-text">مكافأة السلوك الأخلاقي</span>.' },
+                            { en: '6. <span class="highlight-text">Punish unethical behavior</span>.', ar: '6. <span class="highlight-text">معاقبة السلوك غير الأخلاقي</span>.' },
+                            { en: '7. Take steps to <span class="highlight-text">avoid unethical behavior</span>.', ar: '7. اتخاذ خطوات <span class="highlight-text">لتجنب السلوك غير الأخلاقي</span>.' }
+                        ], 'دور مدير التمريض:')
+                    ]
+                }
+            ]
+        };
+
+        // ================================================================
+        //  DATA: LECTURE 4 — LEGAL ISSUES IN NURSING PRACTICE
+        // ================================================================
+        const ethicsData4 = {
+            titleEn: 'Lecture 4',
+            titleAr: 'المحاضرة الرابعة',
+            titleNameEn: 'Legal Issues in Nursing Practice',
+            titleNameAr: 'القضايا القانونية في الممارسة التمريضية',
+            slides: [
+                {
+                    title: 'Outlines & Clinical Dilemma · المخطط العام والمعضلة السريرية',
+                    cards: [
+                        card('Outlines · المخطط العام', [
+                            { en: '01 <span class="highlight-text">Introduction</span> — Why law matters in everyday nursing care.', ar: '01 <span class="highlight-text">المقدمة</span> — لماذا يهم القانون في الرعاية التمريضية اليومية.' },
+                            { en: '02 <span class="highlight-text">Definition of law</span> — Rules, authority, fairness and justice.', ar: '02 <span class="highlight-text">تعريف القانون</span> — القواعد والسلطة والإنصاف والعدالة.' },
+                            { en: '03 <span class="highlight-text">Types of law</span> — Public law, private law and torts.', ar: '03 <span class="highlight-text">أنواع القانون</span> — القانون العام والقانون الخاص والأخطاء المدنية.' },
+                            { en: '04 <span class="highlight-text">Negligence & malpractice</span> — How professional liability is established.', ar: '04 <span class="highlight-text">الإهمال وسوء الممارسة</span> — كيف يتم إثبات المسؤولية المهنية.' },
+                            { en: '05 <span class="highlight-text">Legal responsibilities</span> — Safe practice, documentation and advocacy.', ar: '05 <span class="highlight-text">المسؤوليات القانونية</span> — الممارسة الآمنة والتوثيق والمناصرة.' }
+                        ], 'المخطط العام:'),
+                        card('Clinical Dilemma · المعضلة السريرية', [
+                            { en: 'A patient refuses an injection. The nurse believes the medication is essential and says: "<span class="highlight-text">If you do not accept it, I will give it to you anyway.</span>"', ar: 'يرفض مريض حقنة. تعتقد الممرضة أن الدواء ضروري وتقول: "<span class="highlight-text">إذا لم تقبل به، سأعطيك إياه على أي حال.</span>"' },
+                            { en: 'What legal and ethical issues could arise? Think about... <span class="highlight-text">Consent • Autonomy • Communication • Scope of practice</span>.', ar: 'ما هي القضايا القانونية والأخلاقية التي قد تنشأ؟ فكر في... <span class="highlight-text">الموافقة • الاستقلالية • التواصل • نطاق الممارسة</span>.' }
+                        ], 'المعضلة السريرية:'),
+                        card('Key Message · الرسالة الرئيسية', [
+                            { en: '<span class="highlight-text">Good intentions do not remove the need to respect patient rights and legal standards.</span>', ar: '<span class="highlight-text">النوايا الحسنة لا تلغي الحاجة إلى احترام حقوق المريض والمعايير القانونية.</span>' }
+                        ], 'الرسالة الرئيسية:')
+                    ]
+                },
+                {
+                    title: 'Introduction: Law Shapes Nursing Care · المقدمة: القانون يشكل الرعاية التمريضية',
+                    cards: [
+                        card('Care Delivery · تقديم الرعاية', [
+                            { en: 'Legal rules influence <span class="highlight-text">what nurses may do, how care is provided, and how decisions are made</span>.', ar: 'تؤثر القواعد القانونية على <span class="highlight-text">ما يمكن للممرضين فعله، وكيف تُقدَّم الرعاية، وكيف تُتخذ القرارات</span>.' }
+                        ], 'تقديم الرعاية:'),
+                        card('Health Information · المعلومات الصحية', [
+                            { en: '<span class="highlight-text">Privacy, confidentiality, record keeping and information sharing</span> are governed by law and policy.', ar: '<span class="highlight-text">الخصوصية والسرية وحفظ السجلات ومشاركة المعلومات</span> تحكمها القوانين والسياسات.' }
+                        ], 'المعلومات الصحية:'),
+                        card('Accountability · المساءلة', [
+                            { en: 'Nursing actions are evaluated against applicable <span class="highlight-text">standards of care</span> and professional expectations.', ar: 'يتم تقييم الإجراءات التمريضية وفقاً <span class="highlight-text">لمعايير الرعاية</span> المطبقة والتوقعات المهنية.' }
+                        ], 'المساءلة:'),
+                        card('Standards of Care · معايير الرعاية', [
+                            { en: 'Standards of care are the <span class="highlight-text">benchmark</span> — not simply what a nurse intended to do.', ar: 'معايير الرعاية هي <span class="highlight-text">المعيار المرجعي</span> — وليس مجرد ما كانت تنوي الممرضة فعله.' },
+                            { en: '<span class="highlight-text">Standards → Nursing actions → Patient outcomes → Accountability</span>.', ar: '<span class="highlight-text">المعايير → الإجراءات التمريضية → نتائج المريض → المساءلة</span>.' }
+                        ], 'معايير الرعاية:')
+                    ]
+                },
+                {
+                    title: 'What is Law? Definition & Core Ideas · ما هو القانون؟ التعريف والأفكار الأساسية',
+                    cards: [
+                        card('Definition of Law · تعريف القانون', [
+                            { en: 'Law is a system of rules established by a <span class="highlight-text">recognized authority</span> and enforced to regulate conduct, protect rights, resolve disputes and promote social order.', ar: 'القانون هو نظام من القواعد التي تضعها <span class="highlight-text">سلطة معترف بها</span> وتُنفَّذ لتنظيم السلوك وحماية الحقوق وحل النزاعات وتعزيز النظام الاجتماعي.' }
+                        ], 'تعريف القانون:'),
+                        card('Core Ideas · الأفكار الأساسية', [
+                            { en: '<span class="highlight-text">Rules • Authority • Enforcement • Rights • Justice</span>', ar: '<span class="highlight-text">القواعد • السلطة • الإنفاذ • الحقوق • العدالة</span>' },
+                            { en: 'In healthcare, law balances <span class="highlight-text">patient protection</span> with the responsibilities and limits of professionals.', ar: 'في الرعاية الصحية، يوازن القانون بين <span class="highlight-text">حماية المريض</span> ومسؤوليات المهنيين وحدودهم.' }
+                        ], 'الأفكار الأساسية:'),
+                        card('Functions of Law in Nursing · وظائف القانون في التمريض', [
+                            { en: '1. Provides a <span class="highlight-text">framework</span> for establishing which nursing actions in the care of clients are legal.', ar: '1. يوفر <span class="highlight-text">إطاراً</span> لتحديد الإجراءات التمريضية القانونية في رعاية العملاء.' },
+                            { en: '2. <span class="highlight-text">Differentiates the nurse\'s responsibilities</span> from those of other health professionals.', ar: '2. <span class="highlight-text">يميز مسؤوليات الممرض</span> عن مسؤوليات المهنيين الصحيين الآخرين.' },
+                            { en: '3. Helps establish the <span class="highlight-text">boundaries of independent nursing action</span>.', ar: '3. يساعد في تحديد <span class="highlight-text">حدود الإجراءات التمريضية المستقلة</span>.' },
+                            { en: '4. Assists in maintaining a <span class="highlight-text">standard of nursing practice</span> by making nurses accountable under the law.', ar: '4. يساعد في الحفاظ على <span class="highlight-text">معايير الممارسة التمريضية</span> بجعل الممرضين مساءلين قانوناً.' }
+                        ], 'وظائف القانون في التمريض:')
+                    ]
+                },
+                {
+                    title: 'Types of Law: A Practical Map · أنواع القانون: خريطة عملية',
+                    cards: [
+                        tableCard(
+                            'Public Law vs. Private / Civil Law · القانون العام مقابل القانون الخاص / المدني',
+                            `
+                            <table class="info-table">
+                                <thead><tr>
+                                    <th>${cell('Type', 'النوع')}</th>
+                                    <th>${cell('Definition', 'التعريف')}</th>
+                                    <th>${cell('Nursing Examples', 'أمثلة تمريضية')}</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${cell('Public Law', 'القانون العام')}</td>
+                                        <td>${cell('Governs relationships between individuals and the state; includes constitutional, administrative and criminal law.', 'يحكم العلاقات بين الأفراد والدولة؛ يشمل القانون الدستوري والإداري والجنائي.')}</td>
+                                        <td>${cell('Constitutional framework; administrative rules made by authorized agencies; criminal offences against society/state.', 'الإطار الدستوري؛ القواعد الإدارية التي تضعها الوكالات المصرح لها؛ الجرائم ضد المجتمع/الدولة.')}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>${cell('Private / Civil Law', 'القانون الخاص / المدني')}</td>
+                                        <td>${cell('Governs many disputes between people or organizations; includes contracts and tort claims.', 'يحكم العديد من النزاعات بين الأشخاص أو المنظمات؛ يشمل العقود ومطالبات الأخطاء المدنية.')}</td>
+                                        <td>${cell('Contracts; tort claims such as negligence, assault, battery.', 'العقود؛ مطالبات الأخطاء المدنية مثل الإهمال والاعتداء والضرب.')}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            `,
+                            'القانون العام مقابل القانون الخاص / المدني'
+                        ),
+                        card('Important Note · ملاحظة مهمة', [
+                            { en: 'Legal classifications differ across countries; use the <span class="highlight-text">terminology and statutes applicable to your jurisdiction</span>.', ar: 'تختلف التصنيفات القانونية بين البلدان؛ استخدم <span class="highlight-text">المصطلحات والقوانين المعمول بها في نطاق ولايتك القضائية</span>.' }
+                        ], 'ملاحظة مهمة:')
+                    ]
+                },
+                {
+                    title: 'Public Law: Constitutional, Administrative & Criminal · القانون العام',
+                    cards: [
+                        card('Constitutional Law · القانون الدستوري', [
+                            { en: 'Sets the <span class="highlight-text">fundamental structure of government</span> and may protect basic rights.', ar: 'يضع <span class="highlight-text">الهيكل الأساسي للحكومة</span> وقد يحمي الحقوق الأساسية.' },
+                            { en: '<span class="highlight-text">Nursing connection:</span> constitutional protections can influence equality, dignity and access to justice.', ar: '<span class="highlight-text">الصلة بالتمريض:</span> يمكن للحمايات الدستورية أن تؤثر على المساواة والكرامة والوصول إلى العدالة.' }
+                        ], 'القانون الدستوري:'),
+                        card('Administrative Law · القانون الإداري', [
+                            { en: 'Governs <span class="highlight-text">decisions and rules made by public agencies and regulators</span>.', ar: 'يحكم <span class="highlight-text">القرارات والقواعد التي تضعها الوكالات العامة والجهات التنظيمية</span>.' },
+                            { en: '<span class="highlight-text">Nursing connection:</span> licensing, registration, professional regulation and facility oversight.', ar: '<span class="highlight-text">الصلة بالتمريض:</span> الترخيص والتسجيل والتنظيم المهني والرقابة على المرافق.' }
+                        ], 'القانون الإداري:'),
+                        card('Criminal Law · القانون الجنائي', [
+                            { en: 'Addresses <span class="highlight-text">conduct defined as an offence</span> and may impose penalties.', ar: 'يتناول <span class="highlight-text">السلوك المعرّف كجريمة</span> وقد يفرض عقوبات.' },
+                            { en: '<span class="highlight-text">Nursing connection:</span> deliberate abuse, theft of controlled medicines or falsification may trigger criminal investigation.', ar: '<span class="highlight-text">الصلة بالتمريض:</span> الاعتداء المتعمد أو سرقة الأدوية الخاضعة للرقابة أو التزوير قد تؤدي إلى تحقيق جنائي.' }
+                        ], 'القانون الجنائي:'),
+                        card('Remember · تذكّر', [
+                            { en: 'A single event may lead to <span class="highlight-text">more than one type of legal or professional process</span>.', ar: 'قد يؤدي حدث واحد إلى <span class="highlight-text">أكثر من نوع واحد من الإجراءات القانونية أو المهنية</span>.' }
+                        ], 'تذكّر:')
+                    ]
+                },
+                {
+                    title: 'Civil Law & Tort · القانون المدني والأخطاء المدنية',
+                    cards: [
+                        card('Civil Law · القانون المدني', [
+                            { en: 'Resolves <span class="highlight-text">disputes involving private rights, duties, loss or injury</span>. Remedies may include compensation or court orders.', ar: 'يحل <span class="highlight-text">النزاعات المتعلقة بالحقوق والواجبات الخاصة والخسارة أو الإصابة</span>. قد تشمل سبل الانتصاف التعويض أو أوامر المحكمة.' }
+                        ], 'القانون المدني:'),
+                        card('Tort · الخطأ المدني', [
+                            { en: 'A <span class="highlight-text">civil wrong</span> that causes legally recognized harm and for which the law may provide a remedy.', ar: '<span class="highlight-text">خطأ مدني</span> يسبب ضرراً معترفاً به قانوناً وقد يوفر القانون سبيل انتصاف له.' }
+                        ], 'الخطأ المدني:'),
+                        card('Examples of Tort-Related Concerns in Nursing · أمثلة على المخاوف المتعلقة بالأخطاء المدنية في التمريض', [
+                            { en: '<span class="highlight-text">Unauthorized touch</span> — physical contact without consent.', ar: '<span class="highlight-text">اللمس غير المصرح به</span> — اتصال جسدي دون موافقة.' },
+                            { en: '<span class="highlight-text">Privacy breach</span> — unjustified intrusion or disclosure.', ar: '<span class="highlight-text">انتهاك الخصوصية</span> — تدخل أو إفصاح غير مبرر.' },
+                            { en: '<span class="highlight-text">False statement</span> — defamation of character.', ar: '<span class="highlight-text">بيان كاذب</span> — تشهير بالشخصية.' },
+                            { en: '<span class="highlight-text">Negligent care</span> — failure to meet standards.', ar: '<span class="highlight-text">رعاية مهملة</span> — فشل في تلبية المعايير.' }
+                        ], 'أمثلة على المخاوف المتعلقة بالأخطاء المدنية:')
+                    ]
+                },
+                {
+                    title: 'Intentional Torts · الأخطاء المدنية المتعمدة',
+                    cards: [
+                        card('Assault · الاعتداء', [
+                            { en: '<span class="highlight-text">Threat or attempt</span> that creates reasonable fear of imminent harmful or offensive contact.', ar: '<span class="highlight-text">تهديد أو محاولة</span> تثير خوفاً معقولاً من اتصال ضار أو مسيء وشيك.' }
+                        ], 'الاعتداء:'),
+                        card('Battery · الضرب', [
+                            { en: '<span class="highlight-text">Intentional, unauthorized harmful or offensive physical contact</span>. Physical injury is not always required.', ar: '<span class="highlight-text">اتصال جسدي متعمد وغير مصرح به ضار أو مسيء</span>. الإصابة الجسدية ليست مطلوبة دائماً.' }
+                        ], 'الضرب:'),
+                        card('Invasion of Privacy · انتهاك الخصوصية', [
+                            { en: '<span class="highlight-text">Unjustified intrusion or disclosure</span> of private patient information.', ar: '<span class="highlight-text">تدخل أو إفصاح غير مبرر</span> عن معلومات المريض الخاصة.' }
+                        ], 'انتهاك الخصوصية:'),
+                        card('Defamation · التشهير', [
+                            { en: '<span class="highlight-text">False statement</span> communicated to others that harms a person\'s reputation; may be spoken or written.', ar: '<span class="highlight-text">بيان كاذب</span> يُنقل للآخرين يضر بسمعة الشخص؛ قد يكون منطوقاً أو مكتوباً.' },
+                            { en: 'Intentional torts may arise <span class="highlight-text">even when the nurse believes the action is helpful</span>.', ar: 'قد تنشأ الأخطاء المدنية المتعمدة <span class="highlight-text">حتى عندما تعتقد الممرضة أن الإجراء مفيد</span>.' }
+                        ], 'التشهير:')
+                    ]
+                },
+                {
+                    title: 'Assault vs. Battery · الاعتداء مقابل الضرب',
+                    cards: [
+                        card('Assault · الاعتداء', [
+                            { en: '<span class="highlight-text">Scenario:</span> A nurse raises a hand and threatens to inject a patient who has refused.', ar: '<span class="highlight-text">السيناريو:</span> ترفع الممرضة يدها وتهدد بحقن مريض قد رفض.' },
+                            { en: '<span class="highlight-text">Focus:</span> the threat and the patient\'s reasonable apprehension of imminent contact.', ar: '<span class="highlight-text">التركيز:</span> التهديد وتخوف المريض المعقول من اتصال وشيك.' }
+                        ], 'الاعتداء:'),
+                        card('Battery · الضرب', [
+                            { en: '<span class="highlight-text">Scenario:</span> A nurse administers an injection to a competent patient who has refused, without a lawful basis.', ar: '<span class="highlight-text">السيناريو:</span> تعطي الممرضة حقنة لمريض كفء قد رفض، دون أساس قانوني.' },
+                            { en: '<span class="highlight-text">Focus:</span> the unauthorized physical contact.', ar: '<span class="highlight-text">التركيز:</span> الاتصال الجسدي غير المصرح به.' }
+                        ], 'الضرب:'),
+                        card('Consent is Central · الموافقة محورية', [
+                            { en: '<span class="highlight-text">Explain the procedure, assess capacity as appropriate, respect refusal, and follow policy and law.</span>', ar: '<span class="highlight-text">اشرح الإجراء، وقيّم الأهلية حسب الاقتضاء، واحترم الرفض، واتبع السياسة والقانون.</span>' }
+                        ], 'الموافقة محورية:')
+                    ]
+                },
+                {
+                    title: 'Privacy & Reputation · الخصوصية والسمعة',
+                    cards: [
+                        card('Privacy & Confidentiality · الخصوصية والسرية', [
+                            { en: '<span class="highlight-text">Risk examples:</span> Discussing a patient\'s diagnosis in a public corridor.', ar: '<span class="highlight-text">أمثلة على المخاطر:</span> مناقشة تشخيص مريض في ممر عام.' },
+                            { en: 'Sharing a photograph without authorization.', ar: 'مشاركة صورة دون تصريح.' },
+                            { en: 'Opening a record without a care-related need.', ar: 'فتح سجل دون حاجة متعلقة بالرعاية.' },
+                            { en: 'Leaving a screen visible to visitors.', ar: 'ترك شاشة مرئية للزوار.' }
+                        ], 'الخصوصية والسرية:'),
+                        card('Defamation · التشهير', [
+                            { en: '<span class="highlight-text">Risk examples:</span> Posting a false accusation about a colleague.', ar: '<span class="highlight-text">أمثلة على المخاطر:</span> نشر اتهام كاذب عن زميل.' },
+                            { en: 'Repeating an unverified allegation to others.', ar: 'تكرار ادعاء غير موثق للآخرين.' },
+                            { en: '<span class="highlight-text">Forms:</span> <span class="highlight-text">Libel</span> — written or recorded form.', ar: '<span class="highlight-text">الأشكال:</span> <span class="highlight-text">التشهير المكتوب</span> — في شكل مكتوب أو مسجل.' },
+                            { en: '<span class="highlight-text">Slander</span> — spoken form.', ar: '<span class="highlight-text">التشهير المنطوق</span> — في شكل منطوق.' }
+                        ], 'التشهير:'),
+                        card('Professional Rule · القاعدة المهنية', [
+                            { en: 'Share the <span class="highlight-text">minimum necessary information</span> with authorized people for a legitimate purpose.', ar: 'شارك <span class="highlight-text">الحد الأدنى من المعلومات الضرورية</span> مع الأشخاص المصرح لهم لغرض مشروع.' }
+                        ], 'القاعدة المهنية:')
+                    ]
+                },
+                {
+                    title: 'Negligence & Malpractice · الإهمال وسوء الممارسة',
+                    cards: [
+                        card('Negligence · الإهمال', [
+                            { en: 'Failure to use the care that a <span class="highlight-text">reasonably prudent person</span> would use in similar circumstances.', ar: 'الفشل في استخدام العناية التي يستخدمها <span class="highlight-text">الشخص الحكيم المعقول</span> في ظروف مماثلة.' }
+                        ], 'الإهمال:'),
+                        card('Malpractice · سوء الممارسة', [
+                            { en: '<span class="highlight-text">Professional negligence:</span> a breach of the professional standard of care that causes legally recognized harm.', ar: '<span class="highlight-text">الإهمال المهني:</span> خرق لمعيار الرعاية المهني يسبب ضرراً معترفاً به قانوناً.' }
+                        ], 'سوء الممارسة:'),
+                        tableCard(
+                            'Negligence vs. Malpractice · الإهمال مقابل سوء الممارسة',
+                            `
+                            <table class="info-table">
+                                <thead><tr>
+                                    <th>${cell('Feature', 'السمة')}</th>
+                                    <th>${cell('Negligence', 'الإهمال')}</th>
+                                    <th>${cell('Malpractice', 'سوء الممارسة')}</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${cell('Who may commit it?', 'من قد يرتكبه؟')}</td>
+                                        <td>${cell('Any person or organization', 'أي شخص أو منظمة')}</td>
+                                        <td>${cell('A professional acting in a professional role', 'مهني يعمل في دور مهني')}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>${cell('Standard applied', 'المعيار المطبق')}</td>
+                                        <td>${cell('Reasonable care in the circumstances', 'العناية المعقولة في الظروف')}</td>
+                                        <td>${cell('Applicable professional standard of care', 'معيار الرعاية المهني المعمول به')}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>${cell('Example', 'مثال')}</td>
+                                        <td>${cell('A visitor leaves a spill unreported', 'زائر يترك انسكاباً دون الإبلاغ')}</td>
+                                        <td>${cell('A nurse fails to respond to a critical change', 'ممرضة تفشل في الاستجابة لتغير حرج')}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>${cell('Legal outcome', 'النتيجة القانونية')}</td>
+                                        <td>${cell('Depends on duty, breach, causation and damage', 'تعتمد على الواجب والخرق والسببية والضرر')}</td>
+                                        <td>${cell('Depends on same core elements plus professional context', 'تعتمد على نفس العناصر الأساسية بالإضافة إلى السياق المهني')}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            `,
+                            'الإهمال مقابل سوء الممارسة'
+                        ),
+                        card('Important Note · ملاحظة مهمة', [
+                            { en: 'A <span class="highlight-text">poor outcome alone does not prove negligence or malpractice</span>.', ar: '<span class="highlight-text">النتيجة السيئة وحدها لا تثبت الإهمال أو سوء الممارسة</span>.' }
+                        ], 'ملاحظة مهمة:')
+                    ]
+                },
+                {
+                    title: 'The Four Elements of Malpractice · العناصر الأربعة لسوء الممارسة',
+                    cards: [
+                        card('1. Duty · الواجب', [
+                            { en: 'A <span class="highlight-text">professional care relationship existed</span>.', ar: '<span class="highlight-text">كانت هناك علاقة رعاية مهنية قائمة</span>.' }
+                        ], 'الواجب:'),
+                        card('2. Breach · الخرق', [
+                            { en: 'The nurse <span class="highlight-text">failed to meet the applicable standard</span>.', ar: '<span class="highlight-text">فشلت الممرضة في تلبية المعيار المعمول به</span>.' }
+                        ], 'الخرق:'),
+                        card('3. Causation · السببية', [
+                            { en: 'The breach was a <span class="highlight-text">factual and legally sufficient cause of harm</span>.', ar: 'كان الخرق <span class="highlight-text">سبباً واقعياً وقانونياً كافياً للضرر</span>.' }
+                        ], 'السببية:'),
+                        card('4. Damages · الأضرار', [
+                            { en: 'The patient experienced <span class="highlight-text">legally recognized harm or loss</span>.', ar: 'تعرض المريض <span class="highlight-text">لضرر أو خسارة معترف بها قانوناً</span>.' }
+                        ], 'الأضرار:'),
+                        card('Important Note · ملاحظة مهمة', [
+                            { en: 'If a required element is not established, a <span class="highlight-text">malpractice claim may fail</span>. The precise legal test varies by jurisdiction.', ar: 'إذا لم يتم إثبات عنصر مطلوب، فقد <span class="highlight-text">تفشل دعوى سوء الممارسة</span>. يختلف الاختبار القانوني الدقيق حسب الولاية القضائية.' }
+                        ], 'ملاحظة مهمة:')
+                    ]
+                },
+                {
+                    title: 'Common Nursing Actions Linked to Malpractice Claims · الإجراءات التمريضية الشائعة المرتبطة بدعاوى سوء الممارسة',
+                    cards: [
+                        card('Risk Areas · مجالات الخطر', [
+                            { en: '<span class="highlight-text">Assessment & Monitoring</span> — Failure to reassess a deteriorating patient.', ar: '<span class="highlight-text">التقييم والمراقبة</span> — الفشل في إعادة تقييم مريض متدهور.' },
+                            { en: '<span class="highlight-text">Standards of Care</span> — Skipping an indicated safety check.', ar: '<span class="highlight-text">معايير الرعاية</span> — تخطي فحص سلامة مشار إليه.' },
+                            { en: '<span class="highlight-text">Equipment</span> — Using equipment without checking function.', ar: '<span class="highlight-text">المعدات</span> — استخدام المعدات دون التحقق من وظيفتها.' },
+                            { en: '<span class="highlight-text">Communication</span> — Not escalating a critical result.', ar: '<span class="highlight-text">التواصل</span> — عدم تصعيد نتيجة حرجة.' },
+                            { en: '<span class="highlight-text">Documentation</span> — Recording care that was not performed.', ar: '<span class="highlight-text">التوثيق</span> — تسجيل رعاية لم تُقدَّم.' },
+                            { en: '<span class="highlight-text">Advocacy</span> — Failing to question an unsafe order.', ar: '<span class="highlight-text">المناصرة</span> — الفشل في التشكيك في أمر غير آمن.' }
+                        ], 'مجالات الخطر:'),
+                        card('Key Insight · رؤية أساسية', [
+                            { en: '<span class="highlight-text">Most preventable risks arise at the points where assessment, communication and follow-through break down.</span>', ar: '<span class="highlight-text">تنشأ معظم المخاطر القابلة للوقاية عند نقاط انهيار التقييم والتواصل والمتابعة.</span>' }
+                        ], 'رؤية أساسية:')
+                    ]
+                },
+                {
+                    title: 'Clinical Case: Identify the Legal Elements · حالة سريرية: تحديد العناصر القانونية',
+                    cards: [
+                        card('Case: Delayed Response to Deterioration · الحالة: تأخر الاستجابة للتدهور', [
+                            { en: 'A nurse receives an <span class="highlight-text">abnormal oxygen saturation alert</span> but does not reassess the patient or notify the responsible clinician. The patient later develops <span class="highlight-text">severe respiratory complications</span>.', ar: 'تتلقى الممرضة <span class="highlight-text">تنبيهاً غير طبيعي لتشبع الأكسجين</span> لكنها لا تعيد تقييم المريض ولا تخطر الطبيب المسؤول. لاحقاً يصاب المريض <span class="highlight-text">بمضاعفات تنفسية شديدة</span>.' },
+                            { en: '<span class="highlight-text">Discuss:</span> duty • breach • causation • damages.', ar: '<span class="highlight-text">ناقش:</span> الواجب • الخرق • السببية • الأضرار.' }
+                        ], 'الحالة:'),
+                        card('What Evidence Matters? · ما الأدلة المهمة؟', [
+                            { en: '<span class="highlight-text">Observation chart</span> — documents the abnormal reading.', ar: '<span class="highlight-text">مخطط المراقبة</span> — يوثق القراءة غير الطبيعية.' },
+                            { en: '<span class="highlight-text">Escalation records</span> — show whether notification occurred.', ar: '<span class="highlight-text">سجلات التصعيد</span> — تُظهر ما إذا حدث إخطار.' },
+                            { en: '<span class="highlight-text">Staffing context</span> — may affect standard of care.', ar: '<span class="highlight-text">سياق التوظيف</span> — قد يؤثر على معيار الرعاية.' },
+                            { en: '<span class="highlight-text">Clinical timeline</span> — establishes causation.', ar: '<span class="highlight-text">الجدول الزمني السريري</span> — يثبت السببية.' }
+                        ], 'الأدلة المهمة:'),
+                        card('Important Caution · تحذير مهم', [
+                            { en: 'A claim requires <span class="highlight-text">evidence of each legal element</span> — not assumptions based only on the outcome.', ar: 'تتطلب الدعوى <span class="highlight-text">دليلاً على كل عنصر قانوني</span> — وليس افتراضات مبنية فقط على النتيجة.' }
+                        ], 'تحذير مهم:')
+                    ]
+                },
+                {
+                    title: 'Minimizing Malpractice Risk: The SAFE Approach · تقليل مخاطر سوء الممارسة: نهج SAFE',
+                    cards: [
+                        card('S — Stay Current · ابقَ محدثاً', [
+                            { en: 'Know the <span class="highlight-text">law, scope of practice, standards and facility policies</span>.', ar: 'اعرف <span class="highlight-text">القانون ونطاق الممارسة والمعايير وسياسات المنشأة</span>.' }
+                        ], 'ابقَ محدثاً:'),
+                        card('A — Assess & Act · قيّم وتصرف', [
+                            { en: '<span class="highlight-text">Assess, reassess, recognize deterioration and escalate promptly</span>.', ar: '<span class="highlight-text">قيّم، أعد التقييم، تعرف على التدهور، وصعّد فوراً</span>.' }
+                        ], 'قيّم وتصرف:'),
+                        card('F — Follow Through · تابع', [
+                            { en: 'Check <span class="highlight-text">delegated care, clarify orders and close communication loops</span>.', ar: 'تحقق من <span class="highlight-text">الرعاية المفوضة، ووضّح الأوامر، وأغلق حلقات التواصل</span>.' }
+                        ], 'تابع:'),
+                        card('E — Evidence Care · وثّق الرعاية', [
+                            { en: '<span class="highlight-text">Document accurately, report incidents and preserve factual records</span>.', ar: '<span class="highlight-text">وثّق بدقة، أبلغ عن الحوادث، واحفظ السجلات الواقعية</span>.' }
+                        ], 'وثّق الرعاية:'),
+                        card('Important Note · ملاحظة مهمة', [
+                            { en: 'SAFE is a <span class="highlight-text">memory aid</span> — not a substitute for professional judgment or local policy.', ar: 'SAFE هي <span class="highlight-text">وسيلة تذكير</span> — وليست بديلاً عن الحكم المهني أو السياسة المحلية.' }
+                        ], 'ملاحظة مهمة:')
+                    ]
+                },
+                {
+                    title: 'Forms of Negligence & Speaking Up · أشكال الإهمال والإبلاغ عن المخاوف',
+                    cards: [
+                        card('Ordinary Negligence · الإهمال العادي', [
+                            { en: 'A failure to exercise <span class="highlight-text">reasonable care</span> under the circumstances.', ar: 'الفشل في ممارسة <span class="highlight-text">العناية المعقولة</span> في ظل الظروف.' },
+                            { en: '<span class="highlight-text">Example:</span> Not securing a bed rail when required by the care plan.', ar: '<span class="highlight-text">مثال:</span> عدم تأمين حاجز السرير عندما تتطلبه خطة الرعاية.' }
+                        ], 'الإهمال العادي:'),
+                        card('Gross Negligence · الإهمال الجسيم', [
+                            { en: 'A <span class="highlight-text">marked or extreme departure</span> from reasonable care, as defined by applicable law.', ar: '<span class="highlight-text">انحراف ملحوظ أو متطرف</span> عن العناية المعقولة، وفقاً للقانون المعمول به.' },
+                            { en: '<span class="highlight-text">Example:</span> Knowingly ignoring an obvious, immediate and serious safety danger.', ar: '<span class="highlight-text">مثال:</span> تجاهل خطر سلامة واضح وفوري وخطير عن علم.' }
+                        ], 'الإهمال الجسيم:'),
+                        card('Professional Negligence · الإهمال المهني', [
+                            { en: 'Occurs <span class="highlight-text">in the course of professional practice</span> and is commonly called malpractice when the legal requirements are met.', ar: 'يحدث <span class="highlight-text">في سياق الممارسة المهنية</span> ويُسمى عادةً سوء الممارسة عندما تتحقق المتطلبات القانونية.' }
+                        ], 'الإهمال المهني:'),
+                        card('Speaking Up: Report Concerns Responsibly · التحدث: الإبلاغ عن المخاوف بمسؤولية', [
+                            { en: '<span class="highlight-text">1. Observe</span> — Identify the concern and immediate risk.', ar: '<span class="highlight-text">1. لاحظ</span> — حدد المخاوف والخطر الفوري.' },
+                            { en: '<span class="highlight-text">2. Record</span> — Write objective, specific facts.', ar: '<span class="highlight-text">2. سجّل</span> — اكتب حقائق موضوعية ومحددة.' },
+                            { en: '<span class="highlight-text">3. Escalate</span> — Use the appropriate chain of command.', ar: '<span class="highlight-text">3. صعّد</span> — استخدم سلسلة القيادة المناسبة.' },
+                            { en: '<span class="highlight-text">4. Follow Up</span> — Confirm action and patient safety.', ar: '<span class="highlight-text">4. تابع</span> — أكد الإجراء وسلامة المريض.' },
+                            { en: 'Use <span class="highlight-text">factual, good-faith reporting channels</span>. Avoid speculation, personal attacks or retaliation.', ar: 'استخدم <span class="highlight-text">قنوات إبلاغ واقعية وحسنة النية</span>. تجنب التكهنات أو الهجمات الشخصية أو الانتقام.' }
+                        ], 'الإبلاغ عن المخاوف بمسؤولية:')
+                    ]
+                },
+                {
+                    title: 'Legal Responsibilities in Nursing · المسؤوليات القانونية في التمريض',
+                    cards: [
+                        card('Know Your Role · اعرف دورك', [
+                            { en: 'Practise within <span class="highlight-text">licensure, competence and scope</span>.', ar: 'مارس ضمن <span class="highlight-text">الترخيص والكفاءة والنطاق</span>.' }
+                        ], 'اعرف دورك:'),
+                        card('Follow Safe Procedures · اتبع الإجراءات الآمنة', [
+                            { en: 'Use <span class="highlight-text">current policies and accepted standards</span>.', ar: 'استخدم <span class="highlight-text">السياسات الحالية والمعايير المقبولة</span>.' }
+                        ], 'اتبع الإجراءات الآمنة:'),
+                        card('Ask for Help · اطلب المساعدة', [
+                            { en: 'Clarify <span class="highlight-text">unfamiliar procedures and questionable orders</span>.', ar: 'وضّح <span class="highlight-text">الإجراءات غير المألوفة والأوامر المشكوك فيها</span>.' }
+                        ], 'اطلب المساعدة:'),
+                        card('Document Accurately · وثّق بدقة', [
+                            { en: 'Create a <span class="highlight-text">timely, factual health record</span>.', ar: 'أنشئ <span class="highlight-text">سجلاً صحياً واقعياً وفورياً</span>.' }
+                        ], 'وثّق بدقة:'),
+                        card('Protect Rights · احمِ الحقوق', [
+                            { en: 'Respect <span class="highlight-text">consent, privacy and confidentiality</span>.', ar: 'احترم <span class="highlight-text">الموافقة والخصوصية والسرية</span>.' }
+                        ], 'احمِ الحقوق:'),
+                        card('Maintain Boundaries · حافظ على الحدود', [
+                            { en: 'Avoid <span class="highlight-text">conflicts of interest and inappropriate gifts</span>.', ar: 'تجنب <span class="highlight-text">تضارب المصالح والهدايا غير المناسبة</span>.' }
+                        ], 'حافظ على الحدود:')
+                    ]
+                },
+                {
+                    title: 'Safeguards & When in Doubt · الضمانات وعند الشك',
+                    cards: [
+                        card('Personal Accountability · المساءلة الشخصية', [
+                            { en: 'A nurse may be <span class="highlight-text">personally responsible</span> for their own acts or omissions.', ar: 'قد تكون الممرضة <span class="highlight-text">مسؤولة شخصياً</span> عن أفعالها أو إغفالاتها.' },
+                            { en: 'An <span class="highlight-text">employer or facility may also have legal responsibility</span>, depending on the facts and applicable law.', ar: 'قد يكون <span class="highlight-text">صاحب العمل أو المنشأة مسؤولاً قانونياً أيضاً</span>، حسب الوقائع والقانون المعمول به.' }
+                        ], 'المساءلة الشخصية:'),
+                        card('Follow Procedures · اتبع الإجراءات', [
+                            { en: 'Perform procedures as taught and according to approved policy.', ar: 'نفذ الإجراءات كما تم تدريسها ووفقاً للسياسة المعتمدة.' },
+                            { en: 'If a policy appears unsafe or inadequate, <span class="highlight-text">raise the concern through proper channels</span>.', ar: 'إذا بدت السياسة غير آمنة أو غير كافية، <span class="highlight-text">أثر المخاوف عبر القنوات المناسبة</span>.' }
+                        ], 'اتبع الإجراءات:'),
+                        card('Practise Competently · مارس بكفاءة', [
+                            { en: 'Do not perform tasks for which you are <span class="highlight-text">not prepared or authorized</span>.', ar: 'لا تؤدِ مهام <span class="highlight-text">لم تستعد لها أو غير مصرح لك بها</span>.' },
+                            { en: 'Fatigue or workload <span class="highlight-text">does not remove the duty to take reasonable safety precautions</span>.', ar: 'الإرهاق أو عبء العمل <span class="highlight-text">لا يلغي واجب اتخاذ احتياطات السلامة المعقولة</span>.' },
+                            { en: 'Competence includes <span class="highlight-text">knowing when to pause, seek supervision and escalate risk</span>.', ar: 'تشمل الكفاءة <span class="highlight-text">معرفة متى تتوقف وتطلب الإشراف وتصعّد المخاطر</span>.' }
+                        ], 'مارس بكفاءة:'),
+                        card('When in Doubt: Pause, Clarify, Seek Help · عند الشك: توقف، وضّح، اطلب المساعدة', [
+                            { en: '<span class="highlight-text">Are you competent and authorized?</span>', ar: '<span class="highlight-text">هل أنت كفء ومصرح لك؟</span>' },
+                            { en: '<span class="highlight-text">YES → Proceed safely:</span> Follow the approved procedure and monitor the patient.', ar: '<span class="highlight-text">نعم → تابع بأمان:</span> اتبع الإجراء المعتمد وراقب المريض.' },
+                            { en: '<span class="highlight-text">NO / UNSURE → Ask / clarify:</span> Seek supervision; verify unclear or questionable orders.', ar: '<span class="highlight-text">لا / غير متأكد → اسأل / وضّح:</span> اطلب الإشراف؛ تحقق من الأوامر غير الواضحة أو المشكوك فيها.' },
+                            { en: '<span class="highlight-text">Do not guess:</span> Do not attempt a task beyond your competence or authority.', ar: '<span class="highlight-text">لا تخمن:</span> لا تحاول أداء مهمة تتجاوز كفاءتك أو صلاحيتك.' }
+                        ], 'عند الشك:')
+                    ]
+                },
+                {
+                    title: 'Documentation: The Clinical Record is Legal Evidence · التوثيق: السجل السريري دليل قانوني',
+                    cards: [
+                        card('DO · افعل', [
+                            { en: '<span class="highlight-text">Record promptly and accurately</span>.', ar: '<span class="highlight-text">سجّل فوراً وبدقة</span>.' },
+                            { en: 'Use <span class="highlight-text">objective, specific language</span>.', ar: 'استخدم <span class="highlight-text">لغة موضوعية ومحددة</span>.' },
+                            { en: 'Include <span class="highlight-text">assessment, action, response and notification</span>.', ar: 'ضمّن <span class="highlight-text">التقييم والإجراء والاستجابة والإخطار</span>.' },
+                            { en: '<span class="highlight-text">Correct errors according to policy</span>.', ar: '<span class="highlight-text">صحح الأخطاء وفقاً للسياسة</span>.' },
+                            { en: 'Document <span class="highlight-text">facts—not assumptions</span>.', ar: 'وثّق <span class="highlight-text">الحقائق — وليس الافتراضات</span>.' }
+                        ], 'افعل:'),
+                        card('DON\'T · لا تفعل', [
+                            { en: '<span class="highlight-text">Chart before care is delivered</span>.', ar: '<span class="highlight-text">لا تسجل قبل تقديم الرعاية</span>.' },
+                            { en: '<span class="highlight-text">Alter or conceal an entry</span>.', ar: '<span class="highlight-text">لا تغيّر أو تخفِ إدخالاً</span>.' },
+                            { en: 'Use <span class="highlight-text">blame, labels or vague phrases</span>.', ar: 'لا تستخدم <span class="highlight-text">اللوم أو التصنيفات أو العبارات الغامضة</span>.' },
+                            { en: '<span class="highlight-text">Copy forward without verification</span>.', ar: '<span class="highlight-text">لا تنسخ دون تحقق</span>.' },
+                            { en: '<span class="highlight-text">Document on behalf of another person</span>.', ar: '<span class="highlight-text">لا توثّق نيابة عن شخص آخر</span>.' },
+                            { en: '<span class="highlight-text">If it is not documented, it may be difficult to demonstrate that it was done.</span>', ar: '<span class="highlight-text">إذا لم يتم توثيقه، فقد يكون من الصعب إثبات أنه تم.</span>' }
+                        ], 'لا تفعل:')
+                    ]
+                },
+                {
+                    title: 'Documentation in Action & Patient Rights · التوثيق عملياً وحقوق المريض',
+                    cards: [
+                        card('Vague / Subjective · غامض / ذاتي', [
+                            { en: '<span class="highlight-text">"Patient was difficult and looked bad. Doctor informed."</span>', ar: '<span class="highlight-text">"كان المريض صعباً وبدا سيئاً. تم إبلاغ الطبيب."</span>' },
+                            { en: '<span class="highlight-text">Why it is weak:</span> No measurable findings; no time or action recorded; no name or response documented.', ar: '<span class="highlight-text">لماذا هو ضعيف:</span> لا توجد نتائج قابلة للقياس؛ لم يُسجل الوقت أو الإجراء؛ لم يُوثق الاسم أو الاستجابة.' }
+                        ], 'غامض / ذاتي:'),
+                        card('Factual / Specific · واقعي / محدد', [
+                            { en: '<span class="highlight-text">"14:10 — SpO₂ 88% on room air; patient reports increased breathlessness. Patient repositioned; oxygen administered as prescribed. Responsible clinician notified at 14:14; reassessment at 14:20: SpO₂ 94%. Continue monitoring."</span>', ar: '<span class="highlight-text">"14:10 — تشبع الأكسجين 88% على هواء الغرفة؛ يبلغ المريض عن زيادة ضيق التنفس. تم إعادة وضع المريض؛ أعطي الأكسجين حسب الوصفة. تم إخطار الطبيب المسؤول في 14:14؛ إعادة التقييم في 14:20: تشبع الأكسجين 94%. استمرار المراقبة."</span>' },
+                            { en: 'Use only details that are <span class="highlight-text">true, observed, measured or directly reported</span>.', ar: 'استخدم فقط التفاصيل <span class="highlight-text">الصحيحة أو الملاحظة أو المقاسة أو المبلغ عنها مباشرة</span>.' }
+                        ], 'واقعي / محدد:'),
+                        card('Consent & Refusal · الموافقة والرفض', [
+                            { en: 'Explain care in <span class="highlight-text">understandable language</span>. Respect a patient\'s informed decision and follow the appropriate escalation process.', ar: 'اشرح الرعاية <span class="highlight-text">بلغة مفهومة</span>. احترم قرار المريض المستنير واتبع عملية التصعيد المناسبة.' }
+                        ], 'الموافقة والرفض:'),
+                        card('Legal Advice · المشورة القانونية', [
+                            { en: '<span class="highlight-text">Do not interpret the law or advise clients on legal or financial matters</span>. Refer them to qualified legal professionals or appropriate services.', ar: '<span class="highlight-text">لا تفسر القانون أو تقدم المشورة للعملاء في المسائل القانونية أو المالية</span>. أحلهم إلى محترفي القانون المؤهلين أو الخدمات المناسبة.' }
+                        ], 'المشورة القانونية:'),
+                        card('Gifts & Boundaries · الهدايا والحدود', [
+                            { en: '<span class="highlight-text">Decline gifts</span> when they may create pressure, influence, favoritism or a conflict of interest. Follow employer policy and professional codes.', ar: '<span class="highlight-text">ارفض الهدايا</span> عندما قد تخلق ضغطاً أو تأثيراً أو محاباة أو تضارباً في المصالح. اتبع سياسة صاحب العمل والمدونات المهنية.' }
+                        ], 'الهدايا والحدود:')
+                    ]
+                },
+                {
+                    title: 'Mini-Case & Key Takeaways · حالة مصغرة والوجبات الرئيسية',
+                    cards: [
+                        card('Mini-Case: A Grateful Patient Offers an Expensive Gift · حالة مصغرة: مريض ممتن يقدم هدية باهظة', [
+                            { en: 'A patient who depends on the nursing team offers a <span class="highlight-text">costly watch</span> to one nurse "for special attention."', ar: 'مريض يعتمد على فريق التمريض يقدم <span class="highlight-text">ساعة باهظة الثمن</span> لممرضة واحدة "لاهتمامها الخاص".' },
+                            { en: 'What should the nurse consider before responding?', ar: 'ماذا يجب أن تفكر فيه الممرضة قبل الرد؟' }
+                        ], 'حالة مصغرة:'),
+                        card('Risks · المخاطر', [
+                            { en: '<span class="highlight-text">Perceived favoritism</span> — could undermine trust.', ar: '<span class="highlight-text">المحاباة المتصورة</span> — قد تقوض الثقة.' },
+                            { en: '<span class="highlight-text">Undue influence</span> — could cloud judgment.', ar: '<span class="highlight-text">التأثير غير المبرر</span> — قد يشوش الحكم.' },
+                            { en: '<span class="highlight-text">Boundary violations</span> — could harm the professional relationship.', ar: '<span class="highlight-text">انتهاكات الحدود</span> — قد تضر بالعلاقة المهنية.' }
+                        ], 'المخاطر:'),
+                        card('Safer Response · استجابة أكثر أماناً', [
+                            { en: '<span class="highlight-text">Thank the patient, explain professional boundaries, and follow facility gift policy.</span>', ar: '<span class="highlight-text">اشكر المريض، واشرح الحدود المهنية، واتبع سياسة المنشأة للهدايا.</span>' }
+                        ], 'استجابة أكثر أماناً:'),
+                        card('Key Takeaways · الوجبات الرئيسية', [
+                            { en: '1. Know the <span class="highlight-text">laws, standards and policies</span> that apply to your role.', ar: '1. اعرف <span class="highlight-text">القوانين والمعايير والسياسات</span> التي تنطبق على دورك.' },
+                            { en: '2. Respect <span class="highlight-text">consent, privacy, dignity and professional boundaries</span>.', ar: '2. احترم <span class="highlight-text">الموافقة والخصوصية والكرامة والحدود المهنية</span>.' },
+                            { en: '3. Understand that malpractice requires <span class="highlight-text">proof of the relevant legal elements</span>.', ar: '3. افهم أن سوء الممارسة يتطلب <span class="highlight-text">إثبات العناصر القانونية ذات الصلة</span>.' },
+                            { en: '4. <span class="highlight-text">Assess, communicate, escalate and follow through</span>.', ar: '4. <span class="highlight-text">قيّم وتواصل وصعّد وتابع</span>.' },
+                            { en: '5. Document care <span class="highlight-text">accurately, objectively and promptly</span>.', ar: '5. وثّق الرعاية <span class="highlight-text">بدقة وموضوعية وفوراً</span>.' },
+                            { en: '6. Ask for help whenever <span class="highlight-text">competence, authority or an order is unclear</span>.', ar: '6. اطلب المساعدة كلما كان <span class="highlight-text">الكفاءة أو السلطة أو الأمر غير واضح</span>.' }
+                        ], 'الوجبات الرئيسية:')
+                    ]
+                },
+                {
+                    title: 'Knowledge Check & Final Reflection · اختبار المعرفة والتأمل النهائي',
+                    cards: [
+                        card('Knowledge Check · اختبار المعرفة', [
+                            { en: '1. A nurse threatens to inject a patient who has refused. This may constitute: <span class="highlight-text">Assault</span>.', ar: '1. تهدد ممرضة بحقن مريض رفض. قد يشكل هذا: <span class="highlight-text">اعتداءً (Assault)</span>.' },
+                            { en: '2. A nurse intentionally touches a patient without consent or lawful justification. This may constitute: <span class="highlight-text">Battery</span>.', ar: '2. تلمس ممرضة مريضاً عمداً دون موافقة أو مبرر قانوني. قد يشكل هذا: <span class="highlight-text">ضرباً (Battery)</span>.' },
+                            { en: '3. Which four elements are commonly required for malpractice? <span class="highlight-text">Duty, breach, causation and damages</span>.', ar: '3. ما العناصر الأربعة المطلوبة عادةً لسوء الممارسة؟ <span class="highlight-text">الواجب والخرق والسببية والأضرار</span>.' },
+                            { en: '4. A nurse records medication as given before administering it. What is the concern? <span class="highlight-text">False / inaccurate documentation</span>.', ar: '4. تسجل ممرضة دواءً كمُعطى قبل إعطائه. ما المخاوف؟ <span class="highlight-text">توثيق كاذب / غير دقيق</span>.' }
+                        ], 'اختبار المعرفة:'),
+                        card('Final Reflection · التأمل النهائي', [
+                            { en: '<span class="highlight-text">The safest nurse is not the nurse who never asks a question — the nurse who recognizes limits, speaks up and acts responsibly.</span>', ar: '<span class="highlight-text">أكثر ممرضة أماناً ليست التي لا تسأل أبداً — بل التي تدرك حدودها وتتحدث وتتصرف بمسؤولية.</span>' },
+                            { en: '<span class="highlight-text">PROTECT THE PATIENT • PROTECT YOUR PRACTICE</span>', ar: '<span class="highlight-text">احمِ المريض • احمِ ممارستك</span>' }
+                        ], 'التأمل النهائي:')
+                    ]
+                }
+            ]
+        };
+
+        // ================================================================
+        //  BUILD APP
+        // ================================================================
+        const slidesData = { ethics: ethicsData, ethics2: ethicsData2, ethics3: ethicsData3, ethics4: ethicsData4 };
+        const sectionOrder = ['ethics', 'ethics2', 'ethics3', 'ethics4'];
+
+        function renderSlideContent(slide) {
+            if (slide.cards && Array.isArray(slide.cards)) {
+                return createSlideHTML(slide.title, slide.cards.join(''));
+            }
+            return createSlideHTML(slide.title, '');
+        }
+
+        function buildApp() {
+            const tabsContainer = document.getElementById('tabsContainer');
+            const sectionsContainer = document.getElementById('sectionsContainer');
+
+            sectionOrder.forEach((secId, index) => {
+                const sec = slidesData[secId];
+                if (!sec) return;
+
+                const tab = document.createElement('button');
+                tab.className = 'tab-btn' + (index === 0 ? ' active' : '');
+                tab.innerHTML = `
+                    <span class="en">${sec.titleEn}</span>
+                    <span class="en-sub">${sec.titleNameEn}</span>
+                    <span class="ar">${sec.titleAr}</span>
+                    <span class="ar-sub">${sec.titleNameAr}</span>
+                `;
+                tab.onclick = () => switchTab(secId, tab);
+                tabsContainer.appendChild(tab);
+
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card' + (index === 0 ? ' active' : '');
+                cardEl.id = `section-${secId}`;
+
+                const slidesHTML = sec.slides.map(s => renderSlideContent(s)).join('');
+                const totalSlides = sec.slides.length;
+
+                cardEl.innerHTML = `
+                    <h2>
+                        <span class="lec-num">${sec.titleEn}</span>
+                        <span class="lec-title-en">${sec.titleNameEn}</span>
+                        <span class="lec-num-ar">${sec.titleAr}</span>
+                        <span class="lec-title-ar">${sec.titleNameAr}</span>
+                    </h2>
+                    <div style="text-align:center; margin-bottom:12px;">
+                        <button class="pdf-btn" onclick="downloadPDF('${secId}')">📄 تحميل المحاضرة PDF</button>
+                    </div>
+                    <div class="slide-container" id="slideContainer-${secId}">
+                        <div class="slide-progress">
+                            <span style="font-weight:600;">التقدم</span>
+                            <div class="bar"><div class="fill" style="width:0%;"></div></div>
+                            <span class="count">1 / ${totalSlides}</span>
+                        </div>
+                        ${slidesHTML}
+                        <div class="slide-nav">
+                            <button class="btn-nav prev" onclick="goToSlide('${secId}', 'slideContainer-${secId}', slideState['${secId}'].current - 1)">السابق</button>
+                            <button class="btn-nav next primary" onclick="goToSlide('${secId}', 'slideContainer-${secId}', slideState['${secId}'].current + 1)">التالي</button>
+                        </div>
+                    </div>
+                `;
+                sectionsContainer.appendChild(cardEl);
+
+                initSlideState(secId, totalSlides);
+                setTimeout(() => renderSlide(secId, `slideContainer-${secId}`), 50);
+            });
+
+            setTimeout(() => initTTS(), 200);
+        }
+
+        function switchTab(secId, tabEl) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+            document.getElementById(`section-${secId}`).classList.add('active');
+            tabEl.classList.add('active');
+        }
+
+        // ================================================================
+        //  INIT
+        // ================================================================
+        applyTheme(localStorage.getItem('theme') || 'dark');
+        buildApp();
+
+        window.goToSlide = goToSlide;
+        window.slideState = slideState;
+        window.toggleTheme = toggleTheme;
+        window.toggleCardTranslation = toggleCardTranslation;
+        window.downloadPDF = downloadPDF;
+    </script>
+    
+</body>
+</html>
